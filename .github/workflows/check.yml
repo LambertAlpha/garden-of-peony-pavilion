@@ -1,0 +1,44 @@
+name: 验收
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run rebuild.py check          # 在内存里建一遍，跑全部检查；不需要 Minecraft
+
+  test:                                       # 整套测试一口气跑完太久，按文件分成三份同时跑，每份自己建一遍园子
+    name: test (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false                        # 一份不过，另外两份照样跑完，要改的一次看全
+      matrix:
+        include:
+          - part: garden                      # 里头有一条要另起一个进程再建一遍，单它就占一份
+            files: tests/test_garden.py
+          - part: pack                        # 都要先算细件的摆法
+            files: tests/test_export.py tests/test_mount.py tests/test_pack.py
+          - part: rest                        # 除了上面四个文件，全在这里；新添的测试不用来登记
+            files: tests --ignore=tests/test_garden.py --ignore=tests/test_export.py --ignore=tests/test_mount.py --ignore=tests/test_pack.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run pytest -q ${{ matrix.files }}

@@ -1,131 +1,183 @@
 # Garden of Peony Pavilion | 游园惊梦
 
-> "原来姹紫嫣红开遍，似这般都付与断井颓垣。"
-> -- 汤显祖《牡丹亭》(1598)
+> 原來姹紫嫣紅開遍，似這般都付與斷井頹垣。
+> ——湯顯祖《牡丹亭》（1598）
 
-在 Minecraft 中重建《牡丹亭·游园惊梦》的梦中花园。所有建筑通过 Python RCON 自动化生成，每一处结构均有原著文本依据，遵循明代私家园林设计原则。
+照《牡丹亭》原文，在 Minecraft 里重建杜丽娘的后花园。
 
-## Screenshots
+![从南边俯瞰全园](docs/图/全园.jpg)
 
-<p align="center">
-  <em>截图待补充 -- 请将游戏内截图放入 screenshots/ 目录</em>
-</p>
+园子没有一格是手摆的：先在内存里建成，量尺寸，替游人把路走一遍，出图看过，再一次写进游戏，写完读回来逐格对照。
 
-## What's Built
+![园图](docs/总平面.svg)
 
-一座完整的明代私家园林 (~120x90 blocks)，包含 5 个建筑群组、19 栋建筑：
+## 园子里有什么
 
-| 群组 | 建筑 | 出处 |
-|------|------|------|
-| A群-北岸梦境 | 牡丹亭(攒尖顶)、太湖石组、秋千、芍药阑、濯缨水阁 | "牡丹亭畔，芍药阑边" |
-| B群-西园梅林 | 大梅树、梅花庵观、翠轩(悬山顶)、池馆、画船 | "大梅树一株"、"云霞翠轩" |
-| C群-花听长廊 | 听雨轩、荼蘼花架 | "荼蘼外烟丝醉软" |
-| D群-南部中轴 | 入口门厅、小庭深院、远香堂(歇山顶)、闺塾 | "园门洞开" |
-| E群-东岸舫舟 | 石舫、曲廊亭、半亭 | "烟波画船" |
+二十二处，按戏里的次序排成一条走得通、不用跳的游线。
 
-加上：主环廊(曲廊)、围墙月洞门、桥梁、垂杨、断井、散花 91 朵、全园做旧。
+| 区 | 处 | 依据 |
+|---|---|---|
+| 入园 | 门厅＊、小庭深院、闺塾、园门 | 「人立小庭深院」（驚夢）；「園門洞開，守花的都不在」（尋夢） |
+| 西园 | 断井颓垣、荼蘼花架、翠轩、画船、池馆 | 「朝飛暮捲，雲霞翠軒；雨絲風片，煙波畫船」（驚夢） |
+| 北岸 | 牡丹亭、芍药阑、秋千、太湖石 | 「牡丹亭畔，芍藥闌邊」（驚夢）；「捱過雕闌，轉過鞦韆」（尋夢） |
+| 石后 | 大梅树、荒坟、半亭、梅花庵观 | 「無人之處，忽然大梅樹一株」（尋夢）；「只見半亭瓦礫，滿地荊榛」（回生）；「割取後園，起座『梅花菴觀』」（鬧殤） |
+| 东岸南岸 | 濯缨水阁、曲廊亭＊、石舫＊、远香堂＊、听雨轩＊ | 「斷煙中見水閣摧殘，畫船拋躱」（拾畫） |
 
-## Project Structure
+带＊的五处原文没有：门厅是补建的，其余四处的名字和样子是借来的，多半借自苏州园林。戏里只写谁挨着谁、先看见什么后看见什么，不写尺寸，也不写东南西北，所以这座园子是照原文推出来的，不是照原样复原的。每一处的取舍写在 [原文考证](docs/原文考证.md)。
 
-```
-garden-of-peony-pavilion/
-├── README.md
-├── rebuild.py                   # 一键重建入口
-├── config/
-│   └── config_v4.py             # v4 总平面图配置 (碰撞修正版)
-├── core/
-│   ├── builder.py               # RCON 封装 + 几何工具 (fill/line/circle)
-│   ├── blocks.py                # 材质映射表 (PALETTE)
-│   ├── verifier.py              # 建造后自动验证系统
-│   ├── blueprint.py             # 声明式建筑蓝图系统
-│   └── skill_library.py         # Voyager-style 建筑技能库
-├── clusters/                    # 5 个建筑群组
-│   ├── cluster_a.py             # A群: 北岸梦境 (牡丹亭/太湖石/秋千)
-│   ├── cluster_b.py             # B群: 西园梅林 (大梅树/翠轩/画船)
-│   ├── cluster_c.py             # C群: 花听长廊 (听雨轩/荼蘼花架)
-│   ├── cluster_d.py             # D群: 南部中轴 (入口/远香堂/闺塾)
-│   ├── cluster_e.py             # E群: 东岸舫舟 (石舫/曲廊亭/半亭)
-│   └── corridors.py             # 主环廊 + 群组间连接路径
-├── phases/                      # 分阶段建造脚本 (v3 遗留，仍可独立运行)
-│   ├── phase1_water.py          # 水面系统
-│   ├── phase2_corridors.py      # 廊道骨架 + 围墙
-│   ├── phase3_buildings.py      # 19 栋建筑
-│   ├── phase4_details.py        # 植被/灯笼/做旧
-│   └── phase5_landscape.py      # 景观填充
-├── register_skills.py           # 预置技能注册
-├── skills/                      # 建筑技能文档
-├── docs/                        # 设计文档 (原文考证/平面图/建造日志)
-└── screenshots/                 # 游戏内截图
-```
+## 安装
 
-## Quick Start
+1. **Minecraft Java 版 1.21.4。** 版本要正好：在启动器里新建一个安装，版本选 1.21.4，开一次，让它下载好。别的版本，方块和命令的写法对不上。
+2. **[uv](https://docs.astral.sh/uv/getting-started/installation/)。** 它会替你装好 Python 和要用的几个库。
+3. **这个仓库。** 在 GitHub 页面上点 Code → Download ZIP，解压；会用 git 的直接 clone。
 
-### Prerequisites
-- Minecraft Java Edition 1.21.4
-- Python 3.10+
-- `mcrcon` (`pip install mcrcon` or `uv pip install mcrcon`)
+打开终端，进到仓库的目录里，往下的命令都在这里执行。第一次执行会自己下载要用的东西，要联网。
 
-### Setup
+在苹果芯片的 Mac 上跑通过。Windows、Linux 和 Intel 芯片的 Mac，该照顾的地方都照顾到了，但没有在那样的机器上试过。
+
+## 先看看
+
+不开游戏也能看。画一张牡丹亭，图在 `output/mu_dan.jpg`：
 
 ```bash
-# 1. 启动 Minecraft 服务器 (创造模式, 超平坦, 启用 RCON)
-cd ~/minecraft-server && java -Xmx2G -jar server.jar nogui
-
-# server.properties 中设置:
-#   enable-rcon=true
-#   rcon.password=garden2026
-#   rcon.port=25575
-
-# 2. 客户端连接 localhost
-
-# 3. 一键重建整个园林
-python rebuild.py
-
-# 或分步执行
-python rebuild.py verify       # 仅碰撞检测
-python rebuild.py clear        # 仅清空世界
-python rebuild.py phase 1      # 执行单个 phase (0~5)
+uv run rebuild.py render mu_dan
 ```
 
-## How It Works
+换一处，就换一个键名，都列在 [总平面](docs/总平面.md) 里。材质从本机装好的 1.21.4 里读，仓库里不带；游戏没有装在默认的地方，就先把环境变量 `MC_CLIENT_JAR` 指向 `versions/1.21.4/1.21.4.jar`。
 
+## 进去走走
+
+1. 把园子导出成数据包：
+
+   ```bash
+   uv run rebuild.py datapack output/peony-garden
+   ```
+
+   要算半小时上下：六十多万件窗格、花叶，每一件从哪里望得见，都要先算好。屏幕上停在那里不动，是在算，不是坏了。算完，`output/` 里多出两个文件夹：`peony-garden` 是园子平日用的，`peony-parts` 只在造的时候用。
+
+2. 开游戏，点「单人游戏」→「创建新的世界」，三页依次这样选：
+   - 「游戏」：游戏模式选创造，「允许作弊」开着。
+   - 「世界」：世界类型选「超平坦」，把「生成结构」关掉。不关，这块地上可能长出一座村子，造园看见地上有别的东西就不动手。
+   - 「更多」：点「数据包」，把 `peony-garden` 和 `peony-parts` 两个文件夹一齐拖进去，都从左边挪到右边，点「完成」。
+
+   游戏会提醒这个世界用了实验性设置，继续就是：数据包里带着一个自己的群系，春天的水色草色靠它。以后每次打开这个世界，也会再提醒一回。
+
+3. 进去以后按 T 打开聊天栏，点那行金色的字，再按回车；或者自己输入：
+
+   ```
+   /function peony:build
+   ```
+
+几十秒就造好了，人就站在大门前。`peony-parts` 到这时自己收起来，不再占内存；别删，重造还要用。视频设置里把「渲染距离」调到 16：窗格、花叶多远看得见，都按它定，调小了远处的会早早不见。
+
+光是逛，先输入 `/gamemode adventure`，免得手滑拆掉一格；想飞再换回 `/gamemode creative`。
+
+想按戏里的次序走一遍，按 T 打开聊天栏，点 ［往下一處］，一处一处送过去。原文里有句子的，每处带上那一句；想自己走，底下那行写着下一处往哪边、几步。
+
+| 输入 | 做什么 |
+|---|---|
+| `/trigger peony.go`<br>`/trigger peony.go set 2` | 往下一处；往回一处。和点聊天栏里的字一样 |
+| `/function peony:morning`<br>`/function peony:dusk`<br>`/function peony:rain` | 早晨、傍晚、下雨 |
+| `/function peony:sound_off`<br>`/function peony:sound_on` | 园里有风铃、钟、水声和鸟声，走近了才听得见；关掉，打开 |
+| `/trigger peony.fine set 2`<br>`/trigger peony.fine set 3`<br>`/trigger peony.fine set 1` | 画面不顺时用，只管自己看到的：窗格、花叶少放些；再少些；改回全放 |
+
+造得细，就吃电脑。这是在一台没有风扇的 M3 MacBook Air 上量的帧数（画面 2560×1440，渲染距离 16，装了 Sodium）。园里六处取平均，括号里是最挤的一处：
+
+| | 不开光影 | 开光影（Complementary Reimagined） |
+|---|---|---|
+| 全放 | 49（33） | 13（8） |
+| 少放些 | 77（38） | 19（14） |
+| 再少些 | 107（98） | 29（25） |
+| 细件一样不放 | 101（101） | 31（28） |
+
+默认是全放：这园子先求像，再求快。机器热起来，还会再掉两三成。不顺，就照这个次序来：
+
+1. 先关光影，差得最多。
+2. 还不顺，输入 `/trigger peony.fine set 2`：眼前的一样不缺，远处的草花、栏杆上的雕花会少一些。`set 3` 连远处的屋脊、瓦片也会缺。
+3. 光影一定要开，就在光影设置的 Performance Settings 里把 Entity Shadows 关掉，能多一两帧，窗格、花叶从此没有影子。
+
+游戏用启动器默认的 2 GB 内存就够，加到 4 GB 不会更快。
+
+## 建进服务器
+
+已经有一台 1.21.4 服务器的，可以直接建进去。服务器要是原版的（Paper、Fabric 没有试过），世界是超平坦的，内存给到 2 GB（`java -Xmx2G …`）。命令要在服务器那台电脑上执行。
+
+1. 用记事本打开服务器目录里的 `server.properties`，改好这四行，重启服务器：
+
+   ```properties
+   enable-rcon=true
+   rcon.password=自己起一个，别和别处的一样
+   server-ip=127.0.0.1
+   view-distance=16
+   ```
+
+   `server-ip` 那一行是只许本机连进来。要让别人进来玩，就不写它；但 RCON 的端口（25575）不要在路由器上放出去，拿到密码的人能在服务器上做任何事。
+   `view-distance` 那一行是看得远：窗格、花叶多远看得见，都按渲染距离 16 定，服务器给得近了，远处的会早早不见。游戏里的渲染距离也调到 16。
+
+2. 服务器开着，执行（`~/minecraft-server` 换成你的服务器目录）：
+
+   ```bash
+   uv run rebuild.py build --server ~/minecraft-server
+   ```
+
+3. 头一回装，水色草色要等服务器重启一次才变。在服务器的窗口里输入 `stop`，再开起来，几秒钟后自己就变了。
+
+它先跑一遍全部检查，再看那块地，备份存档，造园，最后把存档读回来逐格对照。全程半小时上下，多半花在算窗格、花叶从哪里望得见；真正动那块地，只有十来秒。哪一步不对就停下，说明白缘故：
+
+- **那块地上有别的东西就不动手。** 园子要占 x −44 到 163、z −44 到 133，里头原有的都会清掉。有房子、有装着东西的箱子、有养着的牲口，它会一样一样列出来，然后停住。确定都不要了，加 `--force`。
+- **备份没做成就不动手。** 整个存档抄一份到仓库同级的 `<仓库名>-交付物/存档备份/`；想放别处，加 `--backup <目录>`。
+- **整个世界的规矩也会改：** 和平难度，时间停在早晨，不下雨，不刷怪，草木不长，出生点移到大门口。难度只管到服务器下回重启，要长久和平，在 `server.properties` 里写 `difficulty=peaceful`。不想改，加 `--keep-rules`；那样花木会疯长，夜里有怪。
+- **在园子外头的人不受打扰。** 正站在工地上的，会被请到大门口。
+
+日志里要是出现 `A single server tick took 60.00 seconds`，是电脑忙不过来，服务器把自己停了。在 `server.properties` 里写 `max-tick-time=-1`，重启，再执行一次，它会从头造。
+
+来的人多，每个人眼前的窗格、花叶会放得少些，免得服务器跟不上。六个人分头逛，它做一刻要三十八毫秒，不超过五十就不卡。
+
+## 退回去
+
+1. 在服务器的窗口里输入 `stop`，等它退出。
+2. 换回这台服务器最近的一份备份（造了一半的不算）：
+
+   ```bash
+   uv run rebuild.py restore --server ~/minecraft-server
+   ```
+
+   造园时加过 `--backup <目录>` 的，这里也要加上同一句，不然找的是平常放备份的地方。
+
+3. 把服务器再开起来。
+
+现在的存档不会删，改了名字留在旁边。手上的备份会一份份列出来：哪一天的，造园以前还是以后，是不是别的服务器的。要换回另外一份，加 `--from <备份的目录名>`；别的服务器的，也要这样点了名才换。
+
+单人世界没有自动备份。要留一手，造园以前先在世界列表里选中它，点「编辑」，做一份备份。
+
+## 改它
+
+```bash
+uv run rebuild.py check                                  # 建一遍，跑全部检查，五分钟上下
+uv run rebuild.py render mu_dan --only mu_dan,shao_yao   # 只建两处，出图，一两分钟一轮
+uv run rebuild.py map                                    # 重画园图
+uv run pytest
 ```
-Python scripts  -->  RCON commands  -->  Minecraft Server  -->  Blocks placed
-```
 
-- **rebuild.py** 按顺序调度: 清空 -> 水面 -> 围墙 -> 5群组 -> 廊道 -> 景观
-- **config_v4.py** 定义所有建筑坐标，内置碰撞检测确保 3 格外延无重叠
-- **core/builder.py** 封装 RCON，提供 fill/line/circle/clone 等几何原语
+改哪里：
 
-### Build Stats
-- **~6,100 RCON commands** total
-- **14 AI agents** collaborated on design and code
-- **4 research agents** for textual analysis, architectural review, and engineering audit
+| 想改 | 看 |
+|---|---|
+| 山、水、墙、路、谁在哪里 | [config/site_plan.py](config/site_plan.py) |
+| 某一处的房子和陈设 | [sites/](sites/)，一处一个文件 |
+| 屋顶、柱枋、栏杆、湖石、花木的做法 | [kit/](kit/)，全园共用 |
+| 地形、驳岸、廊桥路、公共花木 | [landscape/](landscape/) |
+| 原文里的关系、走不走得通、站不站得住 | [checks/](checks/) |
+| 数据包、进服务器、声音 | [core/](core/) |
+| 导览站在哪里、朝哪里看 | 各处文件里的 `STOP` 那一行，从那一处的中心量起 |
+| 出图 | [render/](render/)，按方块和原版材质做光线追踪 |
 
-## Design Philosophy
+怎么拼起来的、有哪些坑，见 [工程架构](docs/工程架构.md)；屋面、墙、石、水的做法和尺寸，见 [营造法则](docs/营造法则.md)；各处的坐标，见 [总平面](docs/总平面.md)。
 
-这不是任何真实园林的复刻，而是对汤显祖文本的空间诠释，遵循两个原则：
+## 来历
 
-1. **文本忠实** -- 每一处结构都可追溯到原著具体唱词
-2. **半颓之美** -- "姹紫嫣红开遍，似这般都付与断井颓垣"
+中国古典戏曲课程作业。第一版作于 2026 年 4 月，十九栋房子，过程记在 [建造日志](docs/建造日志.md)；旧的设计稿和代码收在 [docs/旧稿](docs/旧稿/)。现在这一版重读全剧，重画平面，重做构件，逐处重建。
 
-园林按杜丽娘游园路线设计：
+## 许可
 
-```
-园门 -> 小庭 -> 影壁(遮视线) -> 转弯 ->
-荼蘼花架 -> 曲径 -> 池面(豁然开朗!) ->
-廊道 -> 翠轩(远眺画船) ->
-太湖石(穿洞) -> 秋千 ->
-芍药阑 -> 牡丹亭(梦中相遇) ->
-幽僻角落 -> 大梅树(葬花之地)
-```
-
-## References
-
-- 汤显祖《牡丹亭》1598 -- 第七、九、十、十二出
-- 计成《园冶》1631
-- 苏州古典园林 (拙政园、留园)
-
-## License
-
-MIT
+代码用 [MIT](LICENSE)。《牡丹亭》原文属公有领域。Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.
