@@ -1,11 +1,12 @@
 """Minecraft 园林建造核心库 — RCON 封装 + 几何工具"""
 
 import time
+import os
 import math
 from mcrcon import MCRcon
 
 RCON_HOST = "localhost"
-RCON_PASS = "garden2026"
+RCON_PASS = os.environ["PEONY_RCON_PASSWORD"]  # 密码不写进仓库
 RCON_PORT = 25575
 CMD_DELAY = 0.03  # 30ms between commands
 FILL_LIMIT = 32768  # /fill 单次最大方块数

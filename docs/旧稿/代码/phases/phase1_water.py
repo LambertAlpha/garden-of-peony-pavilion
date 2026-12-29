@@ -402,7 +402,7 @@ def _merge_ranges(xs):
 
 if __name__ == "__main__":
     with MinecraftBuilder() as b:
-        b.tp_player("LambertLin", 60, -30, 45)
+        b.tp_player("Player", 60, -30, 45)
         build_highland(b)
         build_main_lake(b)
         build_creek(b)

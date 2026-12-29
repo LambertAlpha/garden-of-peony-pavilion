@@ -13,7 +13,7 @@
 import json
 import os
 
-SKILLS_DIR = "/Users/lambertlin/minecraft-server/scripts/skills_db"
+SKILLS_DIR = os.path.expanduser("~/minecraft-server/scripts/skills_db")
 
 
 class SkillLibrary:

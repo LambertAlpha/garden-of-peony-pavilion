@@ -226,8 +226,9 @@ Planner 验证通过的建造计划（含精确坐标、阶段排序、命令预
 碰撞检查: Planner Agent, [日期], 通过
 """
 
+import os
 import sys
-sys.path.insert(0, '/Users/lambertlin/minecraft-server/scripts')
+sys.path.insert(0, os.path.expanduser('~/minecraft-server/scripts'))
 from builder import MinecraftBuilder
 import config_v3 as cfg
 from blocks import PALETTE
