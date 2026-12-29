@@ -1,0 +1,701 @@
+{
+ "summary": "影响最大的是颜色：宋、明制度和现存苏州园林都不支持红柱，柱梁应是栗壳到深木色，朱色只给栏杆、芍药阑和秋千，彩画只给一段画廊且大半剥落；现有 kit 的整套 RED 和旧文档的去皮金合欢柱都要改。其次是尺度：廊的真实净宽只有 1.2–1.5 米、柱高约 2.5 米、柱距约 3 米，围墙总高 3.2–3.4 米，所以廊默认总宽 3 格、墙默认总高 4 格，宽 5 的廊只留画廊一段。第三是分工：方块管体量和碰撞，圆洞门、冰裂、海棠、彩画、露砖斑、石板缝用 block_display 画线，纯方块能认出的只有方格、横棂和放大的海棠、万字、套方。第四是地面：文震亨明说庭院不铺细方砖，应把深浅棋盘格换成室内灰方砖、廊内人字仄砖、庭院仄砖或石子花街、园路乱石石板。第五是旧：墙从下往上坏，要做成大片干净底子加少量成片旧迹，逐格随机换料只会像撒胡椒。",
+ "rules": [
+  {
+   "topic": "a 粉墙·高度",
+   "rule": "园墙总高默认 4 格：墙身 3 格（含 1 格勒脚）加约 1 格瓦帽，对应实测 3.2–3.4 米。只有两种墙段升到 5–6 格：紧贴有顶廊的一侧（宽 3 的廊屋脊离地约 4.5 格，墙要压过它），以及要开 5×5 圆洞门的一段；升高处用云墙或叠落过渡，不要整圈同高。冲突：config_v4 的 WALL.height=5 和 kit/wall.py 的 top=10 偏高，建筑模块清单写的总高 4 格是对的。",
+   "source": "江南园林围墙尺度（现代整理资料，非明代文献）https://lhsr.sh.gov.cn/jnylwh/20231218/a3e9e72ca3e54396bfda2f0ce333992e.html ；院墙「前垣宜矮」：文震亨《长物志》卷一 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html",
+   "applies_to": "外围墙、院墙、廊墙",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "a 粉墙·墙面",
+   "rule": "墙身底子只用 smooth_quartz 一种（实测均色 236,230,223，几乎没有噪点）。《园冶》的白粉墙要擦到能照人，叫「镜面墙」，所以好墙应当干净。calcite、diorite 颗粒对比太强，不要逐格混进墙身。",
+   "source": "计成《园冶》卷三·白粉墙 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html ；选色为 1.21.4 贴图实测",
+   "applies_to": "所有白墙",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "a 粉墙·墙帽",
+   "rule": "墙帽总厚 1 格、两侧各挑 1 格：中脊一条半砖坐在墙顶，两侧半砖挂在墙身最上一格的上半部，中脊只比两檐高半格。现 kit 用整块瓦加脊再加两侧半砖，厚 1.5 格，偏笨重，只留给 5 格以上的外墙。",
+   "source": "经验（1.21.4 渲染对比，图 walls2.png）",
+   "applies_to": "所有墙顶",
+   "confidence": "experience"
+  },
+  {
+   "topic": "a 粉墙·云墙",
+   "rule": "云墙只用在依山、临假山、坡地的墙段，全园 1–2 段，每段 2–3 个波：周期 14–18 格，起伏 1.5 格，每级恰好升降半格。按整格起伏会像城垛。",
+   "source": "云墙是苏州园林四种墙形之一：刘敦桢《苏州古典园林》（清代及现存实例）https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml ；位置见 http://blog.sina.com.cn/s/blog_463b171f0102wvpf.html （仅见摘要）；周期与振幅为经验",
+   "applies_to": "北部高地与假山旁的墙",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "a 粉墙·叠落墙",
+   "rule": "剧文「低就高來粉畫垣」写的就是随地势升降的粉墙。跨北部高地的南北向墙（地面 y 从 −57 到 −60，约 10 格内落 3 格）做叠落：每 3–5 格落 1 整格，每段瓦帽水平，落差处露出上段的端面。平地墙不做叠落。",
+   "source": "《牡丹亭·尋夢》https://zh.wikisource.org/wiki/牡丹亭/尋夢 ；梯级形墙见刘敦桢《苏州古典园林》（同上链接）；步长为经验",
+   "applies_to": "东西外墙北段、上山的隔墙",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "a 粉墙·勒脚",
+   "rule": "外围墙和大院墙做 1 格 stone_bricks 勒脚；小院内墙可以不做，白灰直接落地，用苔、蕨、短草收边。两种并用，墙才不呆板。",
+   "source": "经验；未查到江南园墙勒脚高度的可靠数据",
+   "applies_to": "外墙与院内隔墙",
+   "confidence": "experience"
+  },
+  {
+   "topic": "a 旧墙·先坏哪里",
+   "rule": "故宫 14 处墙面取样显示：上部破损较少，集中在下部；围墙 8 处里空鼓 8、脱落 7、开裂 6、返碱 4；先掉灰，砖面随后才粉化。据此分配旧迹：墙根以上 2 格占 70%，洞口角和转角占 20%，檐下雨渍占 10%，墙身中段基本不动。注意这是北京红灰墙，这里只借用机理，份额是我的取值。",
+   "source": "高甜《故宫文物建筑墙面病害现状调查》，《故宫学刊》2019 https://www.dpm.org.cn/Uploads/File/2020/11/13/u5fae21eb335cb.pdf",
+   "applies_to": "所有做旧的粉墙",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "a 旧墙·轻重分区",
+   "rule": "按 22 格长的墙计，旧迹分三档：入口与厅堂一带约 10 片（wear .15），池馆一带约 26 片（wear .45），西侧篱门到坟一带约 65 片（wear .80）。同一段墙内只用一档。",
+   "source": "经验（渲染 walls3.png）",
+   "applies_to": "全园墙体",
+   "confidence": "experience"
+  },
+  {
+   "topic": "a 颓垣",
+   "rule": "剧文有「斷井頹垣」「倚逗著斷垣低垜」「四面牆垣不忍看」。只在画墙西南到篱门一带留 1–2 处缺口：每处宽 6–10 格，最低处剩 1–2 格，断口露青砖，脚下 2 格内散落碎砖、瓦片和蕨。入口、厅堂不做。",
+   "source": "《牡丹亭·驚夢》https://zh.wikisource.org/wiki/牡丹亭/驚夢 ；《拾畫》https://zh.wikisource.org/wiki/牡丹亭/拾畫 ；尺寸为经验",
+   "applies_to": "西侧荒废区",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "a 照壁",
+   "rule": "入口照壁不刷白，做磨砖面：《园冶》说隐门照墙、厅堂面墙可用磨砖，或方砖吊角、八角嵌小方，顶上磨砖飞檐，不雕花鸟仙兽。现定 9 宽×4 高可保留：勒脚 1 格，砖心 7×2，顶为瓦帽。",
+   "source": "《园冶》卷三·磨砖墙 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html",
+   "applies_to": "入口照壁、厅堂正面墙",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "a 苔",
+   "rule": "「池館蒼苔一片青」「園深徑側老蒼苔」：苔长在路的两侧、台基阴面和砖缝，不铺在路心。北面、东面的苔量取南面的 2–3 倍，路心留 1–2 格干净石面。",
+   "source": "《牡丹亭·驚夢》https://zh.wikisource.org/wiki/牡丹亭/驚夢 ；《駭變》https://zh.wikisource.org/wiki/牡丹亭/駭變 ；倍数为经验",
+   "applies_to": "园路、台基、墙根",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "b 洞门·尺寸",
+   "rule": "真实圆洞门径约 2 米，多边形约高 1.9、宽 1 米。游戏里门洞至少 3 宽，圆至少 4 宽才显圆：常用月洞取洞 4×4、净径 3.7；全园只留 1–2 处洞 5×5、净径 5（墙身至少 5 格）；直长、长六角、圭形取 3 宽、4–5 高。不做 3×3 的圆或八角，纯方块时两者完全一样。",
+   "source": "真实尺寸 https://www.toutiao.com/article/7291512476280259107/ （仅见摘要）；方块换算为渲染经验 gates.png",
+   "applies_to": "所有洞门",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "b 洞门·用在哪里",
+   "rule": "隔开主要景区用大圆洞门或八角门；走廊、小院用直长、圭角、长六角、海棠、汉瓶这类轻巧的；相邻两座不重样。冲突：config_v4 把月洞门开在东外墙 z=40，门外没有景，应移到内隔墙（小庭深院通池区、画墙通篱门）。",
+   "source": "刘敦桢《苏州古典园林》（清代及现存实例）https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml ；明代门窗图式含圈门、八方、执圭、海棠、汉瓶等：《园冶》卷三 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html",
+   "applies_to": "洞门布局",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "b 洞门·砖框",
+   "rule": "《园冶》的磨砖框外露只有寸许（约 3 厘米），洞内壁满铺磨砖。游戏里圆、八角、海棠的框厚要 .34–.42 格才能盖住楼梯台阶，是妥协；没有斜边的直长门用 .12–.20 格细框。框的进深取 1.06–1.08 格，两面各凸出 .03–.04。",
+   "source": "《园冶》卷三·圈门式 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html ；厚度为渲染经验",
+   "applies_to": "洞门、空窗",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "b 洞门·佛门专用",
+   "rule": "莲瓣、如意、贝叶三式，《园冶》说「宜供佛所用」，只给梅花观；园子其他地方不用。",
+   "source": "《园冶》卷三 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html",
+   "applies_to": "梅花观",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "b 洞门·框景",
+   "rule": "每座洞门、空窗正后方 2–4 格处只放一件东西：一座石峰、一丛竹或一株芭蕉，背后以白墙作底。",
+   "source": "刘敦桢《苏州古典园林》https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml ；《园冶》峭壁山以粉壁为纸、收入圆窗；距离为经验",
+   "applies_to": "洞门、空窗背后",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "b 园门·双扇门",
+   "rule": "拾画叫「蝴蝶門」，是双扇门：黑漆、锡灰门环，不用朱漆。杜宝是太守（正四品），明制三至五品门用黑油锡环，品官门窗不得用丹漆；文震亨虽许朱、紫、黑三色，这里取黑。门洞 3×3，平时一扇开 60–70 度，一扇开 15–20 度，对应尋夢的「園門洞開」与拾畫的「落合」之间。",
+   "source": "《明史》卷六十八 https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷68 ；《长物志》卷一·门 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html ；《牡丹亭·拾畫》https://zh.wikisource.org/wiki/牡丹亭/拾畫",
+   "applies_to": "后花园园门",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "b 漏窗·开在哪里",
+   "rule": "《园冶》说漏砖墙「凡有觀眺處築斯」，所以漏窗开在两边都有景的内墙：廊墙、复廊中墙、院间隔墙。外围墙不开。冲突：config_v4 的 6 扇漏窗全在外墙上，外面是空地，应移进园内。",
+   "source": "《园冶》卷三·漏砖墙 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html",
+   "applies_to": "漏窗布局",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "b 漏窗·离地与间距",
+   "rule": "窗洞以 2×2 为主，横长 3×2 为次。下沿离地 1 格、上沿 3 格，站立视线 1.62 格正好落在窗心（真实下框离地约 1.3 米，方块只能取 1 或 2，取 2 就看不出去）。廊墙上每间一扇：柱距 3 时墙垛 1 格，柱距 4 时 2 格；独立墙每 5–7 格一扇，逐扇换花样。",
+   "source": "刘敦桢《苏州古典园林》https://www.jianshe99.com/new/66_162/2010_3_11_li4797163711113010214364.shtml （现存实例）；间距为经验",
+   "applies_to": "廊墙、复廊、隔墙",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "b 漏窗·图案取舍",
+   "rule": "以直线类为主：冰裂、套方、六角景、书条、菱花约占八成，海棠 1–2 扇。万字只放闺塾、绣房一侧（文震亨说宜闺阁而不甚古雅）。连钱、叠锭、鱼鳞和瓦砌金钱、梅花不用：计成说「一概屏之」，文震亨也主张砸掉。花鸟人物题材按清代实例处理，不用。",
+   "source": "《园冶》卷三 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html ；《长物志》卷一·海论、栏干 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html ；图案名目见刘敦桢《苏州古典园林》（同上）",
+   "applies_to": "漏窗图案",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "b 漏窗·边框颜色",
+   "rule": "漏窗边框是墙灰做的白线脚，不用水磨灰砖；灰砖框只给洞门和空窗。窗框用 white_concrete，看面 .16 格。kit/fine.py 的 lattice() 默认 frame=polished_andesite，应改成 white_concrete。",
+   "source": "刘敦桢《苏州古典园林》（漏窗窗框两道线脚、不用水磨砖）https://www.jianshe99.com/new/66_162/2010_3_11_li4797163711113010214364.shtml",
+   "applies_to": "所有漏窗",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "b 漏窗·方块还是细件",
+   "rule": "2×2 的洞里，冰裂、海棠、套方、万字、六角都要用展示实体画：棂条看面 .075、进深 .14，每扇 10–32 根。纯方块只有方格（iron_trapdoor）和横棂（pale_oak_fence）像样。坚持纯方块就放大：海棠做 5×5 洞，万字 5×5、套方 7×7 且棂条用 deepslate_tiles；与墙同色会糊成一片。块级冰裂和六角认不出来。",
+   "source": "经验（渲染对比 blockwin.png 与 blockwin2.png）",
+   "applies_to": "漏窗实现",
+   "confidence": "experience"
+  },
+  {
+   "topic": "b 长窗",
+   "rule": "厅堂落地长窗每间 4 扇：下 1 格裙板，上部花格，格眼约 .2 格。冲突：文震亨说窗忌用六、可二三四；现存苏州以六扇最多，取明说。窗芯是明瓦或纸，没有玻璃：花格后衬 birch_trapdoor 或薄片 white_stained_glass。幽媾有「明窗新絳紗」，梅花观客房那一扇可以单独衬红。",
+   "source": "《长物志》卷一·窗 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html ；刘敦桢（窗芯旧用蛎壳，后来才有玻璃）https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml ；《牡丹亭·幽媾》https://zh.wikisource.org/wiki/牡丹亭/幽媾",
+   "applies_to": "厅堂、书斋、闺塾、梅花观",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "c 室内方砖",
+   "rule": "厅堂、亭榭室内一律灰方砖：polished_andesite 约 95%，polished_tuff 约 5%，后者 2–4 块成片、靠墙角。不要两色棋盘格。冲突：kit/path.py 的 square 是 polished_andesite 与 smooth_stone 相间，旧文档写石砖与平滑石交替，都要改。",
+   "source": "《园冶》卷三·铺地（厅堂一概磨砖）https://www.diancang.xyz/xueshuzaji/yuanye/33898.html ；配比为渲染经验",
+   "applies_to": "堂、轩、斋、亭室内",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "c 庭院忌细方砖",
+   "rule": "文震亨明说「庭際不可鋪細方磚」。庭院改用三种：主厅前大庭用大石板（他认为武康石最华整），小院用仄砌砖的人字或席纹，花间岸侧用石子或碎瓦片。",
+   "source": "《长物志》卷一·海论、街径庭除 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html",
+   "applies_to": "所有露天庭院",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "c 廊内仄砖",
+   "rule": "廊内走道铺侧砌砖：人字为主，换廊段时换席纹或斗纹；两侧柱脚下各 1 格 polished_andesite 作阶沿条石。《园冶》说屋内砖可磨、扁铺，庭下宜仄砌，纹样有人字、席纹、斗纹、间方。",
+   "source": "《园冶》铺地 https://m.gushiwen.cn/guwen/bookv_485d4f55219a.aspx ；走廊多用侧砖几何纹：刘敦桢《苏州古典园林》https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml",
+   "applies_to": "各类廊",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "c 中庭叠胜与近阶回文",
+   "rule": "《园冶》：中庭宜叠胜，近砌可回文。院心放一块花街（海棠、套方或方胜）；四周一圈 1 格宽回文带，用 chiseled_tuff（顶面贴图正是回纹），四角 chiseled_tuff_bricks，再外一圈 1 格 polished_andesite。",
+   "source": "《园冶》卷三·铺地 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html ；方块对应为渲染经验 band.png",
+   "applies_to": "主庭院、牡丹亭前小场",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "c 花街单元尺度",
+   "rule": "方块花街的一个单元要 8–10 格才看得出花形，比真实的约半米放大十几倍。所以一处庭院只用一种纹样，至少铺满 2×2 个单元（20×20 格左右）；院子小于 16×16 就改用人字、席纹或冰裂。",
+   "source": "经验（真实单元尺寸凭常识，未核出处）",
+   "applies_to": "花街铺地选用",
+   "confidence": "experience"
+  },
+  {
+   "topic": "c 冰裂地",
+   "rule": "冰裂地宜用在山堂、水坡、台端、亭际。对应到本园：牡丹亭四周 3–4 格、临水平台、假山脚下。底子用没有描边的 stone、andesite，裂缝用展示细条，12×12 约 59 根。",
+   "source": "《园冶》铺地·冰裂地 https://m.gushiwen.cn/guwen/bookv_485d4f55219a.aspx ；做法为渲染经验",
+   "applies_to": "亭周、水边、山脚",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "c 鹅子地",
+   "rule": "鹅卵石地铺在不常走的地方：花边、树下、墙脚，宽 1–2 格；忌嵌鹤、鹿、狮。文震亨的佛堂庭中以石子砌地，所以梅花观前院整片用鹅子地。",
+   "source": "《园冶》铺地·鹅子地 https://m.gushiwen.cn/guwen/bookv_485d4f55219a.aspx ；《长物志》卷一·佛堂 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html",
+   "applies_to": "花边墙脚、梅花观前院",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "c 园路",
+   "rule": "主石板路宽 3 格，次路 2 格，林下石径 1–2 格；步石每块 2×1，间隔 1 格，左右错开。路用乱石长砌，弯而不直；文震亨说入门处必须小委曲、忌太直，所以每个入口后 3–6 格内先折一次。",
+   "source": "《园冶》卷三·铺地 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html ；《长物志》卷一·海论 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html ；宽度为经验",
+   "applies_to": "石径、入口动线",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "c 台阶级数与台基高",
+   "rule": "文震亨：阶自三级至十级，愈高愈古，用文石。楼梯方块一格含两步，所以主堂台基 1.5–2 格（3–4 步），亭与小轩 .5–1 格（1–2 步）。佛堂筑基高五尺余（约 1.6 米），梅花观台基取 2 格。",
+   "source": "《长物志》卷一·阶、佛堂 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html",
+   "applies_to": "各建筑台基",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "c 踏步形式",
+   "rule": "正厅用带垂带的踏跺，宽等于明间；亭和花厅用三面可上的如意踏步；山斋和假山旁用太湖石叠的踏步，文震亨称「澀浪」。如意踏跺是清式叫法，全园 2–3 处即可。阶旁砖缝种蕨和短草。",
+   "source": "《长物志》卷一·阶 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html ；如意踏跺为清式名称属常识，未核出处",
+   "applies_to": "台基出入口",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "d 廊·宽度",
+   "rule": "真实廊净宽只有 1.2–1.5 米。默认总宽 3 格（含两排细柱，净空 1.75 格）；要两人并行的主环路用 4 格；5 格（净 3.75 格）只给画廊一段。冲突：总图 v3 的东西主廊 133 格全部宽 5，是真实的 2.5–3 倍，会成大棚。",
+   "source": "刘敦桢《苏州古典园林》（清代及现存实例；明代江南无实测数据）https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml",
+   "applies_to": "所有廊",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "d 廊·高度",
+   "rule": "柱高 3 格。枋底离地 2.5 格（半砖枋，最接近真实柱高 2.5 米）或 3 格（整格枋，只给画廊）。檐口出挑 1 格。屋脊顶离地：宽 3 的约 4.5 格，宽 5 的约 5.5 格。忌太高、开间太大。",
+   "source": "刘敦桢《苏州古典园林》https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml ；剖面为渲染验证",
+   "applies_to": "所有廊",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "d 廊·柱",
+   "rule": "柱距 3 格（真实约 3 米），画廊 4 格。真实柱径约 15 厘米，所以用栅栏（.25 格）作柱，不用整格原木；整木柱只留给厅堂。",
+   "source": "刘敦桢《苏州古典园林》https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml",
+   "applies_to": "廊、亭、榭",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "d 廊·转折",
+   "rule": "计成说旧式曲廊都是直角的曲尺曲，他自己改用之字曲；所以方块上的 90 度转角本来就合古法。每 8–16 格折一次，横移 2–4 格；吴亮《止园记》说十步一曲，十步约 16 米。45 度只用于 3 格以内的短接。有起伏时坡落在直段，转角留 2 格平台。",
+   "source": "《园冶》卷一·廊 https://www.diancang.xyz/xueshuzaji/yuanye/33896.html ；吴亮《止园记》转引自 https://zhuanlan.zhihu.com/p/68130319 （页面 403，只见搜索摘录）",
+   "applies_to": "曲廊、沿湖廊",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "d 廊·更换形制",
+   "rule": "文震亨「忌長廊一式，或更互其制」：每 12–20 格换一种，按空廊、沿墙半廊、复廊、水廊、爬山廊轮换，栏杆、坐槛、地纹跟着一起换。止园的长廊也是「或起或伏」。",
+   "source": "《长物志》卷一·海论 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html ；换段长度为经验",
+   "applies_to": "东西主廊",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "d 廊·沿墙与复廊",
+   "rule": "沿墙走的廊用单面坡，高的一边靠墙、低于墙帽。复廊用两坡顶，屋脊压在中墙上：总宽 5 格（柱 1、道 1、墙 1、道 1、柱 1），每间在中墙开一扇 2×2 漏窗，全园 1 段、5–7 间。沧浪亭、怡园复廊的实测宽度没有查到。",
+   "source": "屋顶形式：刘敦桢《苏州古典园林》https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml ；尺寸为渲染经验 lang2.png",
+   "applies_to": "沿墙段、分隔两景区的一段",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "d 廊·爬山廊",
+   "rule": "每间（3 格）升 1 格，约 18 度：间内按整块、半砖、整块过渡，不跳格；屋面每间水平，一间高一格地叠落，不做斜屋面。更缓时 6 格升 1 格。只放在上北部高地的一段，3–4 间。",
+   "source": "类型见刘敦桢《苏州古典园林》（同上）；《园冶》廊「或蟠山腰」https://www.diancang.xyz/xueshuzaji/yuanye/33896.html ；坡度为渲染经验",
+   "applies_to": "上北部高地",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "d 廊·水廊",
+   "rule": "廊面比水面高 1 格（廊面方块 y=−60，水 y=−61），每柱下一根 1 格石墩落到湖底，柱间水面留空；外侧设朱栏或鹅颈椅，内侧敞开。长 9–15 格，一段即可。",
+   "source": "鹅颈椅多用于临水亭榭：刘敦桢《苏州古典园林》https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml ；标高为经验",
+   "applies_to": "东岸贴水段",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "d 廊与墙之间的小院",
+   "rule": "沿墙的廊隔一段就离开墙，空出 2–4 格宽、5–8 格长的小天井，只种一丛竹或立一石。每 30 格左右一处。",
+   "source": "刘敦桢《苏州古典园林》（曲廊与墙间留小院栽花布石）https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml ；尺寸为经验",
+   "applies_to": "东西主廊沿墙段",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "d 坐槛、栏杆、挂落",
+   "rule": "坐槛高半格（真实半墙约 .5 米）。总宽 3 的廊两侧都做坐槛就只剩 1 格走道，应一侧坐槛、一侧栏杆或敞开。栏杆每间一扇，中间不立柱，用笔管式或三横木，高 .78 格；忌回文、万字。挂落用万川式，垂 .36–.62 格，冰纹少见。",
+   "source": "《长物志》卷一·栏干 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html ；《园冶》卷二·栏杆 https://www.diancang.xyz/xueshuzaji/yuanye/33897.html ；挂落见刘敦桢《苏州古典园林》",
+   "applies_to": "廊、亭、榭",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "d 画廊·彩画只做一段",
+   "rule": "彩画只给通往牡丹亭的一段画廊：5 间，约 20 格，其余廊全用素木。依据：剧文只说「畫廊金粉半零星」；文震亨忌梁椽画罗纹和金方胜，只许岁久色旧的古屋请高手绘饰；计成主张木色加青绿；吴亮的止园则确有画栋朱栏的长廊。",
+   "source": "《牡丹亭·驚夢》https://zh.wikisource.org/wiki/牡丹亭/驚夢 ；《长物志》卷一·海论 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html ；《园冶》卷一 https://www.diancang.xyz/xueshuzaji/yuanye/33896.html ；止园见 https://zhuanlan.zhihu.com/p/68130319",
+   "applies_to": "画廊",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "d 画廊·配色与剥落",
+   "rule": "底色仍是旧木 stripped_dark_oak_log，彩画占梁面 25–35%，其中青绿、土黄与红、金约 6:3:1。残存概率：青绿 .55–.70，黄红 .55，金 .35。图案固定在两处：离柱 .4 格的箍头竖条，每间正中的菱形包袱；不要沿梁随机撒点（kit/corridor.py 的 _paint 就是撒点）。",
+   "source": "明代官宅梁栋用青碧绘饰：《明史》卷六十八 https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷68 ；江南明晚期实例苏州东山凝德堂 https://www.thepaper.cn/newsDetail_forward_15591680 ；比例与概率为经验",
+   "applies_to": "画廊梁枋",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "e 露坐与石桌凳",
+   "rule": "露天坐处首选 3–5 块散放的平矮湖石；文震亨明说石墩、瓦墩不用。加工成形的石桌凳是现存苏州的做法，全园最多 1 套。尺寸：桌径 1.05、高 .81 格，凳径 .4、高 .46 格，凳心离桌心 1.0 格。",
+   "source": "《长物志》卷十·亭榭 https://www.diancang.xyz/xueshuzaji/changwuzhi/314879.html ；石桌凳见刘敦桢《苏州古典园林》https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml ；尺寸为经验",
+   "applies_to": "牡丹亭外、梅树旁、湖山石畔",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "e 鱼缸",
+   "rule": "《园冶》的金鱼缸是一两只糙缸，埋或半埋在地里，四周理山石。做法：缸口径约 1 格，露出地面 .3 格，周围 3–5 件矮石与蕨。放书斋窗前，全园 1–2 处。不要木座瓷缸。",
+   "source": "《园冶》卷三·金鱼缸 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html",
+   "applies_to": "书斋、小庭",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "e 盆景",
+   "rule": "室内 1–2 盆，庭榭可以多列几盆。盆宜圆，忌方和长狭；松高不过二尺（约 .64 米）、短不过一尺；大盆用旧石凳或古石莲础作座，忌放官砖和朱漆几。总高约 1.6 格：座 .56、盆 .22、树 .8。",
+   "source": "《长物志》卷二·盆玩 https://www.diancang.xyz/xueshuzaji/changwuzhi/314871.html",
+   "applies_to": "书斋、庭榭",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "e 书案",
+   "rule": "书桌要桌心阔大、足略矮而细，忌狭长：2.1×.72 格，高 .82 格。天然几长不过八尺（2.56 米）、厚不过五寸（.16 米），不用四足，摆在室中偏左、朝东，离窗至少 1 格。案上只放一砚、一笔筒、一册书、一瓶花。",
+   "source": "《长物志》卷六·天然几、书桌 https://www.diancang.xyz/xueshuzaji/changwuzhi/314875.html ；卷十·坐几 https://www.diancang.xyz/xueshuzaji/changwuzhi/314879.html ；明尺按 .32 米折算",
+   "applies_to": "闺塾、书斋",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "e 琴几",
+   "rule": "琴几比琴长一尺，高二尺八寸，能放三张琴宽：取长 1.5、宽 .46、高 .9 格。平时琴挂在内墙上，离地 1.5–2 格，离窗 2 格以上，避风避日。郭公砖琴台文震亨认为更适合放盆景和古石。",
+   "source": "《长物志》卷七·琴、琴台 https://www.diancang.xyz/xueshuzaji/changwuzhi/314876.html",
+   "applies_to": "书斋、画船",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "e 屏风",
+   "rule": "一室只放一面，做大理石插屏：文震亨以大理石镶座为贵，围屏、纸屏、木屏都不入品。尺寸 2.5 宽×2 高，厚 .11 格，底足前后 .8 格，云石纹做成远山。kit/things.py 的 screen 是一排 oak_trapdoor，像栅栏，要换。",
+   "source": "《长物志》卷六·屏 https://www.diancang.xyz/xueshuzaji/changwuzhi/314875.html ；卷十 https://www.diancang.xyz/xueshuzaji/changwuzhi/314879.html ；尺寸为经验",
+   "applies_to": "堂、书斋",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "e 灯笼与照明",
+   "rule": "灯样以四方如屏的纱灯为佳，忌圆笼、双层三层。只在园门、画廊、梅花观门口各挂 1–2 盏。照明靠看不见的 light 方块（level 7–10，每 6–8 格一个），不要每 6 格挂一盏原版铁灯笼。石灯只见于佛室案头，不立在路边。",
+   "source": "《长物志》卷七·灯 https://www.diancang.xyz/xueshuzaji/changwuzhi/314876.html ；卷十·佛室 https://www.diancang.xyz/xueshuzaji/changwuzhi/314879.html ；数量与亮度为经验",
+   "applies_to": "全园照明",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "e 匾额",
+   "rule": "用 text_display 写字可行，比告示牌好：横匾深木底、旧金字，scale 2–3。明代横匾自右向左读，所以存成「亭丹牡」「觀花梅」。只挂剧中有名的：牡丹亭、梅花觀（鬧殤原作「梅花菴觀」）、芍藥闌；其余题名要注明是拟题。洞门上方可做 1 格高砖框匾。",
+   "source": "《牡丹亭·鬧殤》https://zh.wikisource.org/wiki/牡丹亭/鬧殤 ；《魂遊》https://zh.wikisource.org/wiki/牡丹亭/魂遊 ；砖框匾见刘敦桢《苏州古典园林》；读向为常识；命令在 1.21.4 服务器实测",
+   "applies_to": "亭、观、阑、洞门",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "e 断井",
+   "rule": "一口即可，放在竹树下，旁边一块顽石。井台 3×3 格，井栏八角、高 .5 格、缺 1–2 块倒在地上。水面与地面齐平，由井栏拦人，免得玩家掉进去爬不上来。真实井栏内径只有 .36–.38 米、高 .43–.47 米；游戏里水格是 1×1，内径放大到 1.12 格。",
+   "source": "《牡丹亭·驚夢》「斷井頹垣」；《长物志》卷三·凿井 https://www.diancang.xyz/xueshuzaji/changwuzhi/314872.html ；古井尺寸 http://www.daj.suzhou.gov.cn/detail/141423.html （仅见搜索摘要）",
+   "applies_to": "断井",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "e 秋千",
+   "rule": "剧文「鞦韆一兩架」「冷鞦韆尚挂下裙拖」。明代画中秋千架多用朱色，所以秋千可以朱漆。架高 6 格，柱距 3.8 格，坐板离地 .5 格，前后各留 3 格净空，坐板上搭一角粉色裙裾拖到地面。做 1 架完整的，要第二架就做残架。没有查到明代丈尺。",
+   "source": "《牡丹亭·閨塾》https://zh.wikisource.org/wiki/牡丹亭/閨塾 ；《拾畫》https://zh.wikisource.org/wiki/牡丹亭/拾畫 ；明代画与绣品中的秋千 http://paper.people.com.cn/rmrb/pc/content/202504/06/content_30066048.html ；尺寸为经验",
+   "applies_to": "秋千",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "e 坟与碑",
+   "rule": "鬧殤说女坟三尺，憶女集唐句说四尺，回生口头说半尺：取封土高 1.15 格，底 3.0×3.6 格，在大梅树下、太湖石旁。前面立一块碑，宽 .64、高 1.4 格。秘議有「墓門梅，立著箇沒字碑」，碑面可以留白，免去拟碑文。底圈用旧石，封土长苔。",
+   "source": "《牡丹亭·鬧殤》https://zh.wikisource.org/wiki/牡丹亭/鬧殤 ；《憶女》https://zh.wikisource.org/wiki/牡丹亭/憶女 ；《回生》https://zh.wikisource.org/wiki/牡丹亭/回生 ；《秘議》https://zh.wikisource.org/wiki/牡丹亭/秘議",
+   "applies_to": "丽娘墓",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "e 雕阑与芍药阑",
+   "rule": "文震亨说牡丹、芍药用文石为栏、参差数级、以次列种；剧文是「嵌雕闌芍藥芽兒淺」。两者合用：石台两级，各高半格；上级外沿立朱栏，高 .78 格；正面留 1–2 格口。台面 9×5 或 11×7 格，芍药只种芍药，不与牡丹混种。",
+   "source": "《长物志》卷二·牡丹芍药 https://www.diancang.xyz/xueshuzaji/changwuzhi/314871.html ；《牡丹亭·尋夢》https://zh.wikisource.org/wiki/牡丹亭/尋夢",
+   "applies_to": "芍药阑",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "e 水边栏杆",
+   "rule": "石栏最古但近于寺观和坟墓；池边用两根矮石莲柱夹木栏更雅，柱不可高，不雕鸟兽。做法：每 3–4 格一根石柱，高 1 格（polished_andesite 或 tuff_brick_wall），中间木栏。整段石栏只给梅花观。",
+   "source": "《长物志》卷一·栏干 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html ；间距为经验",
+   "applies_to": "临水平台、梅花观",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "e 篱门",
+   "rule": "剧文：从西廊转画墙而去，百步之外便是篱门，且「倒了半架」。冲突：文震亨忌竹篱，计成却赞编篱多野致；从剧文与计成，保留。放在画墙尽头的荒废一侧，按图缩到离西廊 30–40 格；门宽 3 格，一扇歪立，一扇倒地。",
+   "source": "《牡丹亭·拾畫》https://zh.wikisource.org/wiki/牡丹亭/拾畫 ；《园冶》卷三·墙垣 https://www.diancang.xyz/xueshuzaji/yuanye/33898.html ；《长物志》卷一·海论 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html",
+   "applies_to": "西侧篱门",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "e 招幡与竹上题名",
+   "rule": "魂遊说梅花观门外竖起招旛，文震亨的佛室庭中也有幡竿一根、石幢一座：观门外立 1 根 6 格高的幡竿，挂 .35×2.4 格的素幡。拾畫说题名刻在竹上：竹林边挑 2–3 根竹，贴 scale .4 左右的小字。",
+   "source": "《牡丹亭·魂遊》https://zh.wikisource.org/wiki/牡丹亭/魂遊 ；《拾畫》https://zh.wikisource.org/wiki/牡丹亭/拾畫 ；《长物志》卷十·佛室 https://www.diancang.xyz/xueshuzaji/changwuzhi/314879.html ；尺寸为经验",
+   "applies_to": "梅花观、竹林",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "e 陈设疏密",
+   "rule": "书斋只放四椅一榻、一面屏风、一架书、一口橱，不靠壁平排椅子。亭榭不蔽风雨，只放旧漆、方面、粗足的桌凳，不放精细家具。每间室内陈设不超过 5 件，中间留出至少 3×3 格空地。",
+   "source": "《长物志》卷十·椅榻屏架、亭榭 https://www.diancang.xyz/xueshuzaji/changwuzhi/314879.html ；件数与空地为经验",
+   "applies_to": "闺塾、书斋、亭榭",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "f 柱色",
+   "rule": "不用红柱。宋（故事时代）：宫室寺观之外不得用朱漆、黑漆涂梁柱窗牖。明：品官门窗不得用丹漆，三至五品只许梁栋檐角青碧绘饰；计成主张木色加青绿。清及现存苏州：一般柱梁栗壳色，厅堂柱和大门黑。取舍：廊亭榭柱用 dark_oak_fence，厅堂柱用 stripped_dark_oak_log（73,57,36），大门用 black_terracotta。冲突：材料方案的去皮金合欢（175,93,60）是橙红色，旧代码的去皮绯红木（138,58,90）是洋红色，都弃用。",
+   "source": "《宋史》卷一百五十三 https://zh.wikisource.org/wiki/宋史/卷153 ；《明史》卷六十八 https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷68 ；《园冶》卷一 https://www.diancang.xyz/xueshuzaji/yuanye/33896.html ；刘敦桢《苏州古典园林》https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml",
+   "applies_to": "所有木构",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "f 朱色范围",
+   "rule": "朱色只给栏杆一类：画廊与水廊的栏、芍药阑、秋千架，用 mangrove_*（119,57,50），占全园可见面积不超过 2%。冲突：现存苏州栏杆多栗壳色，但文震亨明说亭榭廊庑可用朱栏，止园也有朱栏，取明说。kit/timber.py 的 RED 要改成只有 rail 是红的。",
+   "source": "《长物志》卷一·栏干 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html ；止园见 https://zhuanlan.zhihu.com/p/68130319 ；面积比为经验",
+   "applies_to": "栏杆、秋千",
+   "confidence": "sourced"
+  },
+  {
+   "topic": "f 梅花观例外",
+   "rule": "寺观不在宋代漆色禁令之内，魂遊又写「碧雕闌映帶銀塘」：梅花观一组用碧栏 warped_fence（柱仍用深木），作为全园唯一的青绿栏杆，与朱栏分开。",
+   "source": "《宋史》卷一百五十三 https://zh.wikisource.org/wiki/宋史/卷153 ；《牡丹亭·魂遊》https://zh.wikisource.org/wiki/牡丹亭/魂遊",
+   "applies_to": "梅花观",
+   "confidence": "inferred"
+  },
+  {
+   "topic": "f 全园配比",
+   "rule": "按可见立面估：粉墙 45–50%，黑灰瓦 25–30%，深木 12–15%，灰砖石约 10%，朱、青绿、金合计不超过 2%。单个构件内：主材 75–85%，过渡材 12–20%，点缀不超过 5%。",
+   "source": "色调构成见刘敦桢《苏州古典园林》https://ylj.suzhou.gov.cn/szsylj/ylys/201903/484421d38f504f5787a8f307925e3ad7.shtml ；百分比为经验",
+   "applies_to": "全园",
+   "confidence": "experience"
+  },
+  {
+   "topic": "f 避免一整面同一种方块",
+   "rule": "用成片代替撒点：以 3–5 格尺度的平滑噪声选材，异色块至少 2–3 格相连；过渡材与主材的平均亮度差不超过 25，超过的只当点缀。大白墙可以整面同色，靠墙帽、勒脚、雨渍、花影打破；瓦面和地面才需要混料。",
+   "source": "经验（渲染对比 walls2.png 与 walls3.png）",
+   "applies_to": "墙、瓦、地面",
+   "confidence": "experience"
+  },
+  {
+   "topic": "f 1.21.4 新方块取舍",
+   "rule": "值得用：凝灰岩系列（约 100,105,100 的青灰）作旧砖、斗纹心、回文带、勒脚过渡；pale_oak_fence 与 pale_oak_planks 只作白棂条、白框；pale_moss_carpet 少量给坟边和枯墙根。不用：树脂砖（208,95,29，太艳），苍白橡木作柱。苍白橡木活板门不透光，不能当漏窗。1.21.5 的 leaf_litter、wildflowers、bush 在 1.21.4 不存在。",
+   "source": "1.21.4 官方方块数据与贴图实测；服务器拒绝后三种方块",
+   "applies_to": "全园材质",
+   "confidence": "experience"
+  },
+  {
+   "topic": "f 展示实体预算",
+   "rule": "全园不超过 3000 件，参考分配：洞门 5 座×30，漏窗 24 扇×20，画廊挂落与栏杆 5 间×2 面×37，彩画 55，小品 300，旧墙 400，石板缝与冰裂地 350，匾额 10，合计约 2100。普通廊的挂落、栏杆用方块。",
+   "source": "经验（各件数由脚本统计）",
+   "applies_to": "全园",
+   "confidence": "experience"
+  },
+  {
+   "topic": "旁及 桥",
+   "rule": "文震亨：石桥忌三环，板桥须三折、一木为栏、忌朱卍字栏，尤忌桥上置亭子。这与规划中的三孔主桥、廊桥直接冲突。建议主桥改单孔或三折平桥，廊桥改为水廊；若保留，至少不用朱色万字栏。",
+   "source": "《长物志》卷一·桥 https://www.diancang.xyz/xueshuzaji/changwuzhi/314870.html",
+   "applies_to": "主湖桥、廊桥",
+   "confidence": "sourced"
+  }
+ ],
+ "recipes": [
+  {
+   "name": "0 坐标与写法约定（以下各条通用）",
+   "recipe": "坐标：x 沿墙或沿廊，y 向上，z 朝外。y=0 是地面方块层（世界 −61），人站 y=1（世界 −60），地面顶面在连续坐标 1.0。\nbox(材料,中心,尺寸,yaw,pitch,roll) = 一件 block_display，先绕自身 x、z 倾斜再绕竖轴转。八角柱 prism8(材料,中心,w,h) = 4 件方料 (w,h,.414w)，yaw 0/45/90/135，y 依次抬 .0007。\n命令：summon block_display X Y Z {Tags:[\"peony\"],Rotation:[0f,0f],block_state:{Name:\"minecraft:polished_basalt\",Properties:{axis:\"x\"}},transformation:{left_rotation:[0f,0f,0.3827f,0.9239f],right_rotation:[0f,0f,0f,1f],translation:[-0.5f,0f,-0.07f],scale:[1.2f,0.08f,0.14f]},brightness:{sky:15,block:0}}\n要点：模型原点在方块角，不居中，translation = 目标中心 − 旋转后的半尺寸 − 锚点；锚点放在空气格；墙面图案一律按朝南写，换向只改 yaw（南 0、西 90、北 180、东 −90）；共面的相邻件进深错开 .004–.01，否则闪烁。\n可直接搬的脚本在  ，预览图在同级 out/。文中用到的 135 个方块状态都在 1.21.4 服务器上放置通过。"
+  },
+  {
+   "name": "1 墙身与墙帽剖面（总高 4 格）",
+   "recipe": "墙身：y=1 stone_bricks，y=2..3 smooth_quartz。\n偶数半格高（墙顶在整格）：中脊 (y=4,z=0) deepslate_tile_slab[type=bottom]；两檐 (y=3,z=±1) deepslate_tile_slab[type=top]。\n奇数半格高（墙顶多半格）：设墙身整格数为 f，在 (y=1+f,z=0) 放 deepslate_tiles 整块；两檐 (y=1+f,z=±1) deepslate_tile_slab[type=bottom]。墙身不用再补半砖。\n5 格以上外墙：偶数做法里把中脊换成整块 deepslate_tiles，更厚重。"
+  },
+  {
+   "name": "2 云墙（已渲染 out/final1.png）",
+   "recipe": "墙高（半格数）h2(s) = 7 + round(3*(.5 − .5*cos(2πs/16)))。\n一个周期 s=0..15：7,7,7,8,9,9,10,10,10,10,10,9,9,8,7,7，即 3.5 到 5 格。\n每列按上一条的奇偶规则放墙帽，每级恰好半格，远看是连续的波。\n脚本 final1.py 的 capE()、cloudwall()、cos2()。"
+  },
+  {
+   "name": "3 叠落墙",
+   "recipe": "把墙分成 3–5 格一段，每段地面与墙顶都比上一段低 1 整格。每段内墙帽水平；落差处上段的端面照常用 smooth_quartz，墙帽在端头齐断，下段墙帽顶住上段墙身。\n北部高地：地面 −57 到 −60 共落 3 格，10 格内分 3 段，段长 3、3、4。"
+  },
+  {
+   "name": "4 旧墙：底子加薄片（已渲染 out/walls3.png）",
+   "recipe": "底子（wear 取 .15/.45/.80）：\n- y=1 勒脚：stone_bricks 权重 100，cracked_stone_bricks 60*wear，mossy_stone_bricks 120*wear。\n- y=2：一维平滑噪声（格距 4.5）小于 .25+.9*wear 的连续段换 mushroom_stem（203,197,186，返潮的灰黄）。\n- 其余全部 smooth_quartz。\n薄片贴在墙面外 .003：\n- 露砖斑 round(L*wear*.32) 处，每处 4 到 6+8*wear 片 .5×.5×.012 的小砖片，从勒脚顶往上长，隔行错 .25；材料 stone_bricks:cracked_stone_bricks:tuff_bricks = 6:2:1。缩小一半的砖纹正好接近真实砖块大小。\n- 雨渍 round(L*(.12+.5*wear)) 条，自檐下垂，宽 .07–.20，长 .35 到 .6+1.5*wear，材料 mushroom_stem:light_gray_concrete_powder = 2:1（展示实体里的混凝土粉不会坠落）。\n- 每个洞口上角加 1 处露砖斑。\n脚本 walls3.py 的 base()、overlay()。"
+  },
+  {
+   "name": "5 颓垣",
+   "recipe": "缺口处墙身高度序列（含勒脚，单位格）：4,3,2,1,1,2,1,2,3,3,4。\n断口最上一格用 stone_bricks:cracked_stone_bricks:mossy_stone_bricks = 4:4:3；顶上 60% 的格子再放 stone_brick_slab[type=bottom]、mossy_stone_brick_slab[type=bottom] 或 moss_carpet。缺口处没有墙帽，两端各 2 格的檐口半砖随机缺一侧。\n墙脚两侧 2 格内每侧散 4–6 件：stone_brick_slab、deepslate_tile_slab[type=bottom]（落瓦）、cracked_stone_bricks 1 块、fern、short_grass。墙头挂 vine 1–2 条。"
+  },
+  {
+   "name": "6 磨砖照壁",
+   "recipe": "9 宽 4 高。y=1：polished_andesite。y=2..3 的中间 7 格为砖心：3×3 斗纹取前两行铺开，H=polished_basalt[axis=x]、V=polished_basalt[axis=y]、c=chiseled_tuff_bricks，图案 HHV / VcV / VHH。两端各 1 格 polished_andesite 作边柱。顶用配方 1 的偶数墙帽。\n若嫌深，把砖心整片换成 polished_andesite，只在正中留一块 chiseled_tuff_bricks。此面未单独渲染。"
+  },
+  {
+   "name": "7 洞门总则与月洞门（已渲染 out/gates.png）",
+   "recipe": "字符：5=smooth_quartz_stairs[facing=west,half=top]，6=[facing=east,half=top]，7=[facing=west,half=bottom]，8=[facing=east,half=bottom]，#=墙身不动，空格=空气。最后一行是人站立的那层，左下角为 (0,0)。砖框是一圈 block_display，材料 polished_andesite，每段一块，读起来就是一块块磨砖；进深 1.06–1.08，相邻段错 .006；四角楼梯必须与墙身同材。\n常用月洞（净径 3.7）：\n5  6\n(空4)\n(空4)\n7  8\n圆心 (2,2)，内半径 1.84，框厚 .36，24 段。\n大月洞（净径 5）：5×5，四角 5/6/7/8，其余空；圆心 (2.5,2.5)，内半径 2.48，框厚 .40，28 段。\n坐地大圆（最好走，没有门槛）：洞宽 5 高 4，只有上两角放 5、6；圆心 (2.5,1.5)，内半径 2.50，外半径 2.87，弧从 −35 度到 215 度，32 段，地面处净宽 4。\n脚本 gates.py 的 ZD 与 frame()。"
+  },
+  {
+   "name": "8 八角、长六角、圭形、海棠、汉瓶洞门",
+   "recipe": "八角：5×5，四角 5/6/7/8；内沿从 .1 到 4.9，切角 1.4，框厚 .38，8 段。用 4×4 或 4×5 时切角至少 1.26，否则楼梯露出来。3 格宽做不成八角。\n长六角：3 宽 5 高，四角 5/6/7/8；内沿 (.12,.1)–(2.88,4.9)，切角 1.3，框厚 .37，6 段。\n圭形：3 宽 4 高，只有上两角 5、6；内沿 (.12,−.2)–(2.88,3.9)，切角 1.3，框厚 .37，5 段，框脚埋进地面。\n海棠：4×4，四角保留整块墙：\n#  #\n(空4)\n(空4)\n#  #\n四个半圆瓣，瓣心离中心 1.0，瓣半径 1.0，共 24 段，框厚 .34。\n汉瓶：4 宽 5 高：\n#  #\n5  6\n(空4)\n(空4)\n(空4)\n半宽表（高:半宽）0:1.45 .35:1.40 .8:1.50 1.5:1.74 2.1:1.84 2.6:1.78 3.0:1.50 3.3:1.05 3.55:.72 4.2:.66 4.5:.78 4.8:1.02，框厚 .42；瓶口锐角处斜接延长不得超过框厚，否则冒尖。"
+  },
+  {
+   "name": "9 漏窗总装",
+   "recipe": "窗洞 2×2，左下角在墙面 y=2（离地 1 格）。洞内放 barrier 挡人，或留空。\n白框 4 件：white_concrete，看面 .16，进深 1.06，骑在洞边中线上；上下两条左右各长出 .1。\n棂条：white_concrete，看面 .075，进深 .14，逐根进深再错 .004，两端各延长 .02。\n隔窗 3 格外种叶子或竹，图案才衬得出来。\n脚本 g_lat.py 的 win()，换掉 kit/fine.py 的灰框默认值即可。"
+  },
+  {
+   "name": "10 冰裂窗：固定线段（已渲染 out/ice_fix.png）",
+   "recipe": "单位 1/16 格，原点在窗洞左下角，每组是 (x1,y1,x2,y2)。\n2×2 甲：(23,0,9,32)(0,10,15,18)(32,16,12,25)(9,0,17,14)(21,5,26,19)(13,23,0,20)(22,32,25,20)(5,13,12,6)(22,3,32,11)(2,32,8,22)(32,24,23,27)\n2×2 乙：(32,23,0,9)(23,0,15,16)(16,32,7,12)(32,6,18,17)(26,21,13,26)(5,0,17,11)(0,23,13,25)(24,32,22,22)(20,5,28,9)(5,11,9,4)(5,12,3,23)\n2×2 丙：(32,9,0,24)(8,0,16,16)(14,32,21,14)(32,25,20,18)(25,0,13,11)(11,18,0,6)(11,32,8,20)(27,11,19,5)(32,30,17,26)(11,6,2,9)(30,10,25,21)\n3×2 甲：(15,0,31,32)(48,7,25,19)(8,32,19,8)(0,7,15,17)(48,19,27,24)(23,15,37,0)(28,25,13,21)(11,25,0,12)(35,13,32,5)(16,2,3,9)(37,32,42,20)(34,14,43,20)(18,32,20,23)(21,11,30,0)(48,4,33,8)\n3×2 乙：(31,0,17,32)(0,9,23,19)(42,32,28,8)(48,7,32,16)(21,0,10,13)(18,29,0,14)(20,26,36,22)(44,32,39,12)(24,0,18,17)(30,3,45,8)(4,32,7,19)(18,17,10,22)(6,0,12,10)(32,32,24,25)(48,18,41,20)\n要更多花样时的生成规则：每次取面积最大的多边形，任选两边各取 .2–.8 处连一刀；两块都不超过 5 边、面积比不小于 .35、最小内角不小于 42 度；评分 = min(dd,24)/24*1.3 + min(m,60)/60*.5 + q*.6 − .2*刀长/√面积，dd 是与最近 7 刀及横竖方向的最小夹角，m 是最小内角，q 是面积比。kit/fine.py 的 ice() 仍是旧评分，切出来偏斜格子，应换成这一版（ice3.py）。"
+  },
+  {
+   "name": "11 套方、万字、六角景、海棠、书条、菱花窗（已渲染 out/lat.png）",
+   "recipe": "单位 1/16 格，窗洞 2×2。\n套方 16 根：(12,0,12,12)(0,12,12,12)(12,32,12,20)(0,20,12,20)(20,0,20,12)(32,12,20,12)(20,32,20,20)(32,20,20,20)(8,8,24,8)(24,8,24,24)(24,24,8,24)(8,24,8,8)(16,0,16,8)(16,24,16,32)(0,16,8,16)(24,16,32,16)\n万字 10 根（从正面看是 卍：上臂向左、右臂向上、下臂向右、左臂向下）：(16,6,16,26)(6,16,26,16)(6,26,16,26)(26,16,26,26)(16,6,26,6)(6,6,6,16)(6,26,6,32)(26,26,32,26)(26,0,26,6)(0,6,6,6)\n六角景：尖顶六角连续，每行 3 个，六角宽 W/3，边长 W/3/√3，去重裁边后 32 根。\n海棠单朵 24 根：四个半圆瓣，瓣心离中心 .205W，瓣半径 .205W，每瓣 4 段；再加 4 根连框直杆、4 根连角斜杆。2×2 朵 80 根，太费，不建议。\n书条 13 根：竖条每 .2 格一根，横条在 .18H、.46H、.54H、.82H。\n菱花（斜方）14 根：两组 45 度平行线，间距 .5 格。"
+  },
+  {
+   "name": "12 纯方块花窗（已渲染 out/blockwin.png、blockwin2.png）",
+   "recipe": "X=棂条，点=空气。\n海棠 5×5 洞（直接在白墙上挖，四角楼梯见配方 7）：\n5.#.6\n.....\n#...#\n.....\n7.#.8\n万字 5×5，棂条 deepslate_tiles：\nXXX.X\n..X.X\nXXXXX\nX.X..\nX.XXX\n套方 7×7，棂条 deepslate_tiles 或 polished_andesite：\nXXX.XXX\nX.X.X.X\nXXXXXXX\n..X.X..\nXXXXXXX\nX.X.X.X\nXXX.XXX\n方格 2×2：iron_trapdoor[facing=south,half=bottom,open=true] 铺满（手点不开）。\n横棂 2×2：pale_oak_fence 铺满，会自动与墙相连。\n冰裂与六角在方块尺度认不出来，只能用配方 10、11。"
+  },
+  {
+   "name": "13 黑漆双扇园门（已渲染 out/doors.png，16 件）",
+   "recipe": "门洞 3×3，设洞口 x=0..3、y=1..4、墙厚中心 z=.5。\n门框 dark_oak_planks：过梁 中心(1.5,3.88,.5) 尺寸(3.0,.24,.5)；两侧抱框 中心(.1 与 2.9,2.5,.5) 尺寸(.2,3.0,.4)。门槛 polished_andesite 中心(1.5,1.05,.5) 尺寸(2.7,.1,.3)。\n门扇 black_terracotta 尺寸(1.28,2.62,.09)，铰链在 x=.2 与 2.8；一扇开 68 度，一扇开 17 度。\n每扇：门环 iron_block (.13,.2,.02) 两面各一，离活动边 .22、高 47%；横向包铁 polished_blackstone (1.25,.07,.1) 三道，高 12%、50%、88%。\n门扇是展示实体，没有碰撞，玩家可以直接走过；要锁门就在洞里放 barrier。"
+  },
+  {
+   "name": "14 倒了半架的篱门（已渲染 out/doors.png，25 件）",
+   "recipe": "门宽 3 格，两侧绿篱高 2 格：oak_leaves[persistent=true] 与 azalea_leaves[persistent=true]，再挂 vine。\n两柱 spruce_log 尺寸 .2×2.3 与 .2×2.5，立在 x=±1.55，各向外歪 3 度；横梁 3.5×.14×.14，倾 3.5 度。\n门扇：8 根竖条 .055 见方，长 1.4–1.84 参差，随机取 stripped_oak_log、stripped_spruce_log、oak_log、spruce_planks；3 道横条 1.35×.05×.045。\n左扇立着：中心 (−.8,1.95,.05)，yaw −14、pitch −6、roll 4。右扇倒地：中心 (.95,1.12,1.0)，yaw 24、pitch −84。\n脚本 doors.py 的 hedge()。"
+  },
+  {
+   "name": "15 室内方砖",
+   "recipe": "底：polished_andesite 95%。点：polished_tuff 5%，2–4 块相连、靠墙或柱脚。贴图自带描边，读作一尺多见方的方砖。\n柱础：厅堂整木柱脚下放 polished_andesite 一格；细柱直接落在阶沿石上。"
+  },
+  {
+   "name": "16 人字、席纹、斗纹（仄砌砖，已渲染 out/band.png）",
+   "recipe": "A=polished_basalt[axis=x]，B=polished_basalt[axis=z]，c=chiseled_tuff_bricks。\n人字 4×4 可拼（行为 z，列为 x，规则 (x−z) mod 4 为 0 或 1 取 A）：\nAABB\nBAAB\nBBAA\nABBA\n席纹 4×4（规则 (x//2+z//2) 为偶数取 A）：\nAABB\nAABB\nBBAA\nBBAA\n斗纹 3×3：\nAAB\nBcB\nBAA\n廊宽 3 时只有中间 1 格走道，人字看不出来，改成走道整条 B 或 A 顺铺；走道 2 格以上再用人字。"
+  },
+  {
+   "name": "17 庭院花街单元（已渲染 out/band.png、pave3.png、hexpix.png）",
+   "recipe": "A=polished_deepslate（瓦条界线），W=light_gray_concrete_powder（白石子），点=gravel，D=terracotta（缸片花心）。\n海棠 10×10（最清楚，首选）：\n..AA.AA...\n.AWWAWWA..\nAWWWWWWWA.\nAWWWWWWWA.\n.AWWDWWA.A\nAWWWWWWWA.\nAWWWWWWWA.\n.AWWAWWA..\n..AA.AA...\n....A.....\n海棠 8×8（小院）：\n.AA.AA..\nAWWAWWA.\nAWWWWWA.\n.AWDWA.A\nAWWWWWA.\nAWWAWWA.\n.AA.AA..\n...A....\n十字海棠 8×8：\nA..WWW..\n.A.WWW.A\n..A.W.A.\nWW.AAA.W\nWWWADAWW\nWW.AAA.W\n..A.W.A.\n.A.WWW.A\n套方 8×8：\nAAAAAA..\nA....A..\nA.AAAAAA\nA.A..A.A\nA.A..A.A\nAAAAAA.A\n..A....A\n..AAAAAA\n六角 10×6：\nD..AAAAA..\n...A...A..\n..A.....A.\nAAA..D..AA\n..A.....A.\n...A...A..\n斜网海棠 8×8（线最疏，适合小径旁）：\nA.......\n.A.....A\n..A...A.\n...AWA..\n..AWDWA.\n...AWA..\n..A...A.\n.A.....A\n四周收边：先一圈 chiseled_tuff，四角 chiseled_tuff_bricks，再一圈 polished_andesite。\nW 离水 2 格以内时换成 light_gray_terracotta 或 andesite，原因见 avoid。"
+  },
+  {
+   "name": "18 冰裂地",
+   "recipe": "底：stone 60%、andesite 40%，都没有描边，3–4 格一片。\n缝：block_display，材料 deepslate_tiles，宽 .07、高 .03，中心抬在地面上 .004；线段用配方 10 的规则生成，W、H 取庭院尺寸，块数约为面积 × .4。12×12 用 59 根。\n纯方块备选：格距 2.7 的 Voronoi 色块，材料只用 stone、andesite、tuff、light_gray_concrete_powder；polished_andesite 有描边，混进去会露馅，kit/path.py 的 GREYS 要去掉它。"
+  },
+  {
+   "name": "19 鹅子地",
+   "recipe": "逐格按权重：gravel 45，andesite 20，cobblestone 20，light_gray_concrete_powder 10，stone 5。diorite 不超过 5%，太白。边上一圈 polished_basalt 顺铺作牙子。"
+  },
+  {
+   "name": "20 石板路三种（已渲染 out/slabpath.png）",
+   "recipe": "甲 纯方块，宽 3：两列石板芯加一列碎石边，每 5 格左右互换一次。\n芯：stone_bricks 6，andesite 3，cracked_stone_bricks 1，mossy_stone_bricks 1。\n边：andesite 3，cobblestone 2，mossy_cobblestone 2，moss_block 2，gravel 1。\n俯视一段（S 芯，e 边）：\nSSe\nSSe\nSSe\nSSe\nSSe\neSS\neSS\neSS\neSS\neSS\n乙 细缝石板，宽 3，用于园门、牡丹亭前：底 stone 5 : andesite 3；纵缝 5 条，间距 .75；每列横缝间隔随机 1.2–1.9 格，左右错开。缝料 deepslate_tiles，.055 宽、.03 高。每 16 格长约 45 件。\n丙 步石（草地里），2×1 一块，隔 1 格，左右错开：\nPP.\n...\n.PP\n...\nP=polished_andesite。"
+  },
+  {
+   "name": "21 垂带踏跺，n 步对应的方块",
+   "recipe": "平台在北（z<0）、台高 h 格、净宽 w：第 k 层（k=0 最低）y=1+k，z=h−1−k；净宽内放 polished_andesite_stairs[facing=north]，两侧各 1 格放 stone_brick_stairs[facing=north] 作垂带；楼梯内侧空处用 stone_bricks 填实。\n1 格台高 = 2 步。台沿压一圈 polished_andesite。"
+  },
+  {
+   "name": "22 如意踏步，三面可上（已渲染 out/final1.png）",
+   "recipe": "平台在北，台高 2 格、上口宽 3。E、W、N = polished_andesite_stairs[facing=east/west/north]；r=[facing=north,shape=outer_right]；l=[facing=north,shape=outer_left]；B=polished_andesite。每行 z 递增（离平台越来越远）。\ny=1 层：\nEBBBBBW\nEBBBBBW\nrNNNNNl\ny=2 层：\n.EBBBW.\n.rNNNl.\n.......\n台高 h 通式：第 k 层 r=h−1−k，x 从 −(w//2)−r−1 到 w//2+r+1，z 到 r+1。\n转角的 outer 形状在服务器上会自动算出来，不写 shape 也对。脚本 final1.py 的 ruyi2()。"
+  },
+  {
+   "name": "23 涩浪：湖石踏步（已渲染 out/final2.png）",
+   "recipe": "台高 2 格、门前宽 5。按垂带踏跺的位置放楼梯，但每格随机取 andesite_stairs、tuff_stairs、cobblestone_stairs、mossy_cobblestone_stairs、stone_stairs；35% 的格子向外多伸 1 格，让前沿参差；两侧边格 35% 缺失或换成 andesite_slab、tuff_slab。旁边放 fern、short_grass 2–3 处。中间保留连续 2 格宽能走。脚本 final2.py 的 selang()。"
+  },
+  {
+   "name": "24 空廊剖面，总宽 3（已渲染 out/lang.png）",
+   "recipe": "横剖面（z=0..2，两柱在 z=0 与 2）：\n- y=0：两侧 polished_andesite，中间仄砖。\n- 每 3 格一柱：dark_oak_fence，y=1..3。\n- 柱间 y=3：靠左柱 dark_oak_stairs[facing=west,half=top]，靠右柱 dark_oak_stairs[facing=east,half=top]；柱距 4 时中间补 dark_oak_slab[type=top]。枋底离地 2.5 格。\n- 每柱一道横梁：(y=3,z=1) dark_oak_slab[type=top]。\n- 屋面全用 deepslate_tile_slab：檐口 (y=3,z=−1 与 3) type=top；柱上 (y=4,z=0 与 2) type=bottom；中间 (y=4,z=1) type=top；脊 (y=5,z=1) polished_deepslate_slab[type=bottom]。\n- 一侧坐槛 y=1 dark_oak_slab[type=bottom]，另一侧 mangrove_fence 或敞开。\n每隔 2–3 间留一间两侧都不设栏，接园路。"
+  },
+  {
+   "name": "25 画廊剖面，总宽 5、柱距 4",
+   "recipe": "两柱在 z=0 与 4：dark_oak_fence y=1..3；y=4 整格枋 stripped_dark_oak_log[axis=x]；y=3 柱间留给挂落（配方 29）。枋底离地 3 格。\n每柱横梁 (y=4,z=1..3) dark_oak_slab[type=top]。\n屋面 deepslate_tile_slab：檐口 (y=4,z=−1 与 5) type=top；(y=5,z=0 与 4) type=bottom；(y=5,z=1 与 3) type=top；脊 (y=6,z=2) polished_deepslate_slab[type=bottom]。\n走道 3 格宽铺人字。临水或临景一侧用朱栏，内侧坐槛。共 5 间 20 格。"
+  },
+  {
+   "name": "26 复廊，总宽 5、柱距 3（已渲染 out/lang2.png）",
+   "recipe": "柱在 z=0 与 4，y=1..3 dark_oak_fence；y=4 枋 stripped_dark_oak_log[axis=x]。中墙 z=2：y=1 stone_bricks，y=2..5 smooth_quartz。每间两柱之间的 2 格、y=2..3 开 2×2 漏窗，冰裂与套方相间，逐间换。\n横梁 (y=4,z=1 与 3) dark_oak_slab[type=top]，每柱一道。\n屋面 deepslate_tile_slab：檐口 (y=4,z=−1 与 5) top；(y=5,z=0 与 4) bottom；(y=5,z=1 与 3) top；脊 (y=6,z=2) 整块 deepslate_tiles。\n两边地纹和栏杆做得不一样，走进去才知道是两条廊。脚本 lang2.py 的 fulang()。"
+  },
+  {
+   "name": "27 爬山廊，总宽 3、柱距 3、每间升 1 格（已渲染 out/lang2.png）",
+   "recipe": "设某间起点地面 base：\n- 第 0 格：地面 y=base polished_andesite，立柱 dark_oak_fence 从 base+1 到 base+4。\n- 第 1 格：y=base stone_bricks，上面 y=base+1 polished_andesite_slab[type=bottom]。\n- 第 2 格：y=base+1 polished_andesite，下面填 stone_bricks。\n- 下一间 base 加 1。\n枋 y=base+5 stripped_dark_oak_log，屋面按配方 24 以枋顶为檐口整间水平铺，下一间整体高 1 格，自然露出叠落的山面。净高 3–4 格。脚本 lang2.py 的 pashan()。"
+  },
+  {
+   "name": "28 水廊与曲廊转角（未单独渲染，由已渲染剖面拼成）",
+   "recipe": "水廊：廊面方块 y=1（世界 −60），水面 y=0（世界 −61）。每柱下 polished_andesite 一格露出水面，水下 stone_bricks 到湖底，柱间水面不填。廊面边缘下方挂 polished_andesite_slab[type=top] 当石梁。外侧朱栏，内侧空。\n转角：90 度，两段在转角共用一块 3×3 平台，外角与内角各一柱，转角一间的外侧开 2×2 漏窗或放一株竹作对景。一个小折的走法：直 10 格，横移 3 格，再直 10 格。屋面在转角按离檐口的格数取高度，两个方向取较小值，自然成 45 度戗脊。"
+  },
+  {
+   "name": "29 挂落与栏杆（已渲染 out/gualuo.png）",
+   "recipe": "画廊用展示实体，每间每面 37 件：\n- 挂落 dark_oak_planks，看面 .05、进深 .06，x0、x1 为两柱边，T 为枋底：横条在 T−.03 与 T−.36 通长，T−.20 从 x0+.42 到 x1−.42；短竖条每 .42 一根，上下两层交错；两端垂脚从 T−.03 到 T−.62，脚尖向内勾 .22。\n- 笔管栏 mangrove_planks：上横 .075×.11 高 .78，次横高 .61，下横高 .14；竖条每 .24 一根，.045 见方，立在下横与次横之间。\n普通廊用方块：挂落 dark_oak_fence，栏杆 mangrove_fence，会自动与柱相连。\n栅栏门 dark_oak_fence_gate[facing=south] 更像万川挂落，但玩家右键会打开；木活板门同理。只在冒险模式或够不到的高度用。"
+  },
+  {
+   "name": "30 画廊残彩贴片（已渲染 out/paint.png，5 间 3 面共 55 片）",
+   "recipe": "每间每面，厚 .02，离梁面 .004，h 为梁高 1 格：\n- 箍头两条：.24×1.0，距柱心 .42，warped_planks 或 dark_prismarine，保留概率 .70。\n- 箍头内侧金线：.05×1.0，再向内 .17，raw_gold_block，概率 .35。\n- 包袱三层 45 度菱形，居中：边 .70（light_blue_terracotta、cyan_terracotta、warped_planks 任一，.55）；边 .46（yellow_terracotta 2 : red_terracotta 1，.55），抬 .004；边 .20（raw_gold_block，.35），抬 .008。\n固定随机种子，挑一组相邻两间不同时剥光的。脚本 paint.py 的 decals()。\n纯方块备选：包袱位 1 格 gilded_blackstone（72,56,45，像残金），箍头位 1 格 dark_prismarine，其余素木，每间最多各 1 格。"
+  },
+  {
+   "name": "31 平矮湖石与石桌凳（石桌凳已渲染 out/props.png，24 件）",
+   "recipe": "湖石坐处：3–5 件散放，互距 1–2 格：andesite_slab[type=bottom]、tuff_slab[type=bottom]、mossy_cobblestone_slab[type=bottom]，其中 1 件用 andesite 整块当靠背。\n石桌：桌面 prism8 smooth_stone，w=1.05、h=.10，中心高 1.76；桌柱 prism8 andesite，w=.42、h=.71，中心高 1.36。四凳 prism8 andesite，w=.40、h=.46，中心高 1.23，在 45、135、225、315 度、离心 1.0。\n桌心那格放 barrier 给碰撞，展示实体锚点放在它上面一格。"
+  },
+  {
+   "name": "32 半埋金鱼缸（已渲染 out/props2.png，8 件）",
+   "recipe": "缸：在 y=0 与地面齐平处放 water_cauldron[level=3]。缸沿：8 片 brown_terracotta 拼八角环，内半径 .47，厚 .09，高 .34，坐在地面上，盖住炼药锅的方口。\n周围理石（y=1）：tuff_slab[type=bottom]、andesite_slab[type=bottom]、mossy_cobblestone_slab[type=bottom] 各 1，andesite 1 块，tuff_stairs[facing=west,half=bottom] 1，fern 与 short_grass 各 1。留一面能走近看水。"
+  },
+  {
+   "name": "33 盆景（已渲染 out/final2.png，18 件）",
+   "recipe": "石座 prism8 andesite w=.62 h=.56 中心高 1.28；盆 prism8 brown_terracotta w=.62 h=.22 中心高 1.68；苔面 prism8 moss_block w=.50 h=.02 中心高 1.80。\n松干 spruce_log：(.09,.38,.09) 中心高 1.97 倾 14 度；(.07,.32,.07) 中心高 2.24 倾 −34 度；侧枝 (.045,.24,.045) 中心高 2.12 倾 62 度。\n叶云 azalea_leaves[persistent=true] 三片，厚 .13，边长 .40、.46、.30，偏移 (−.28,2.20)、(.16,2.40)、(−.02,2.52)。\n室内省事时用 potted_azalea_bush、potted_fern、potted_bamboo 放在 andesite_wall 上。"
+  },
+  {
+   "name": "34 书案（已渲染 out/final1.png，16 件）",
+   "recipe": "桌面 dark_oak_planks 2.1×.08×.72，顶高 .82；前后牙条 1.8×.12×.04；四足 .09 见方，从桌角内收 .14。\n案上：摊开的册页 birch_planks .62×.02×.42，中缝 gray_wool .01；砚 polished_blackstone .20×.05×.28；笔筒 bamboo_block .13×.26×.13，插两支 spruce_planks 细杆；书函 blue_wool .30×.09×.40 夹 white_wool；瓷瓶 light_blue_terracotta .13×.28×.13。\n桌下两格放 barrier 作碰撞。脚本 final1.py 的 desk()。"
+  },
+  {
+   "name": "35 琴几、大理石插屏、四方纱灯（已渲染 out/final1.png、final2.png、props.png）",
+   "recipe": "琴几 9 件：面 dark_oak_planks 1.5×.07×.46，中心高 1.86；四足 .08 见方。琴 black_terracotta 1.2×.08×.20，三道 light_gray_wool 细线作弦。\n插屏 17 件：云石心 smooth_quartz 2.3×1.45×.05，中心高 2.12；远山是转 45 度的方片，厚 .012，中心高 1.50，横向偏移与边长：(−.70,.62)、(.12,.92) 用 light_gray_concrete_powder，(.74,.70)、(−.28,.50)、(−.98,.34) 用 gray_concrete_powder，两面都贴；裙板 dark_oak_planks 2.54×.42×.11 高 1.20，遮住菱形下半；上框 2.54×.12×.11 高 2.90；边框 .12×1.94×.115 在 ±1.22；底足 .16×.14×.80。\n纱灯 8 件，总高 .62：灯身 ochre_froglight .36×.50×.36；上下盖 dark_oak_planks .46×.06×.46；四角细柱 .045×.52×.045；下坠 red_wool .05×.28×.05。同格放 light[level=10] 真发光。"
+  },
+  {
+   "name": "36 匾额与文字（命令已在 1.21.4 服务器实测）",
+   "recipe": "横匾：先放牌板 box(dark_oak_planks,(字数*.25*scale+.3, .34*scale, .06))，字在板面外 .04。\nsummon text_display X Y Z {Tags:[\"peony\"],Rotation:[0f,0f],text:'{\"text\":\"亭丹牡\",\"color\":\"#D8B45A\",\"bold\":true}',background:0,line_width:400,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.5f,2.5f,2.5f]},brightness:{sky:15,block:0}}\n竖写：text:'{\"text\":\"梅\\\\n花\\\\n觀\"}'，用 \\\\n 换行。\n字号估算：scale 1 时一个汉字约 .225 格宽、行高约 .25 格（凭记忆，未核实），锚点在文字块底边中点，进游戏后微调上下。\n1.21.4 的 text 必须是 JSON 字符串；写成 1.21.5 的内联 text:{text:\"…\"} 不报错，但文字变空。\n告示牌（只作说明牌）：setblock X Y Z dark_oak_wall_sign[facing=south]{is_waxed:1b,front_text:{color:\"black\",has_glowing_text:0b,messages:['{\"text\":\"\"}','{\"text\":\"芍藥闌\"}','{\"text\":\"\"}','{\"text\":\"\"}']}}\n挂牌 dark_oak_hanging_sign[attached=false,rotation=0] 自带链条，不像匾，别用在主要建筑上。"
+  },
+  {
+   "name": "37 断井（已渲染 out/props.png，8 件）",
+   "recipe": "y=0 井台 3×3：polished_andesite，四角 mossy_cobblestone，中心 water；水下两格四壁 mossy_stone_bricks，底 mossy_cobblestone。\n井栏：8 片栏板拼八角环，内半径 .56、厚 .14、高 .50、每片宽 .58；材料 andesite，其中 2 片 mossy_stone_bricks；缺相邻 2 片，倒在缺口外：andesite (.50,.14,.58) 平躺 yaw −28，另一片 mossy_stone_bricks 半截 yaw 50。\n旁边 2 格放 tuff 或 andesite 顽石 1 块，周围 fern、moss_carpet。"
+  },
+  {
+   "name": "38 秋千（已渲染 out/swing2.png，18 件）",
+   "recipe": "全部 mangrove_planks，地面顶 y=1，架高 6：\n立柱 .24 见方高 6，在 x=±1.9；斜撑每柱前后各一 .14 见方长 2.4，倾 30 度；上梁 4.8×.24×.24 中心高 6.95；下梁 3.8×.12×.12 中心高 6.25；两梁间 5 根小柱 .08×.50。\n绳 light_gray_wool .045 见方，从 6.19 垂到坐板，间距 .8。坐板 .92×.07×.32，中心高 1.50，倾 9 度（冷秋千歪着）。\n裙拖 pink_wool：垂片 .36×.46×.02，中心高 1.30，贴坐板前沿；拖地片 .34×.02×.50 平铺在前方地上。\n前后各 3 格、上方 6 格不放东西。脚本 swing2.py。"
+  },
+  {
+   "name": "39 坟与没字碑（已渲染 out/final1.png，27 件）",
+   "recipe": "每层是 4 件方料拼的椭圆八角台（宽×长，顶高）：\n底圈 mossy_cobblestone 3.0×3.6，.32；\n封土 moss_block 五层：2.7×3.3 顶 .46；2.35×2.9 顶 .72；1.85×2.3 顶 .93；1.2×1.6 顶 1.08；.6×.9 顶 1.16。\n碑在坟前 2.5 格：座 andesite 1.0×.20×.55；身 polished_andesite .64×1.40×.16，后仰 3 度；帽 andesite .52×.12×.18。碑面留白。\n封土下面实地放 1×2 格 rooted_dirt 作碰撞。旁边 coarse_dirt、podzol、fern，散几片 pink_petals 作落梅。脚本 final1.py 的 tomb3()。"
+  },
+  {
+   "name": "40 芍药阑（已渲染 out/final2.png）",
+   "recipe": "台面半宽 ax=4、半深 az=2：\n- 外圈（|x|=5 或 |z|=3）y=1：polished_andesite_slab[type=bottom]，高半格。\n- 内沿（|x|=4 或 |z|=2）y=1：polished_andesite 整块；y=2 立栏，正面中间留 1 格口。\n- 里面 y=1：grass_block 6 : rooted_dirt 4；y=2..3：peony[half=lower] 与 peony[half=upper]，间种 fern，留三成空土，对应芽儿浅。\n栏：方块版 mangrove_fence（0 件）；近看版用配方 29 的笔管栏，四角加 mangrove_planks .16×1.0×.16 望柱，约 71 件。"
+  },
+  {
+   "name": "41 全园材质色板",
+   "recipe": "粉墙：主 smooth_quartz；过渡 mushroom_stem；点缀 露砖薄片。\n勒脚与旧砖：主 stone_bricks；过渡 cracked_stone_bricks、tuff_bricks；点缀 mossy_stone_bricks。\n瓦：主 deepslate_tiles 系列；过渡 cobbled_deepslate 系列 10–15%，成片；脊 polished_deepslate。\n木：主 dark_oak、stripped_dark_oak_log；过渡 spruce（旧木褪色处，10–15%）；朱栏 mangrove；碧栏 warped。\n砖框与石作：主 polished_andesite；过渡 andesite、stone；点缀 polished_tuff。\n仄砖：polished_basalt。回文带：chiseled_tuff。\n彩画：warped_planks、dark_prismarine、light_blue_terracotta、yellow_terracotta、red_terracotta、raw_gold_block。\n实测均色供调配：smooth_quartz 236,230,223；mushroom_stem 203,197,186；stone_bricks 124；tuff_bricks 101,105,98；polished_andesite 134,137,136；deepslate_tiles 57；polished_deepslate 76；stripped_dark_oak_log 73,57,36；dark_oak_planks 68,44,21；mangrove_planks 119,57,50；warped_planks 45,109,104；polished_basalt 92,92,94。"
+  },
+  {
+   "name": "42 现有 kit 的逐条改法",
+   "recipe": "以下按 2026-12-24 01:31 的文件读出，我没有改动仓库。\n- kit/timber.py RED：post=dark_oak_fence，pillar=stripped_dark_oak_log，lattice=dark_oak_fence，seat=dark_oak_slab，只保留 rail=mangrove_fence；另加一套 BI，rail=warped_fence，给梅花观。\n- kit/wall.py cap()：换成配方 1；run() 默认 top 从 10 改为 6；aged() 换成配方 4 的底子加薄片；cloud() 可保留，奇偶墙帽按配方 1。\n- kit/fine.py ice()：换成配方 10 的评分或固定线段；lattice() 的 frame 默认改 white_concrete；补一个 wan（配方 11）。\n- kit/path.py：square 改配方 15；brick 改人字；lozenge 改 8×8 套方；begonia 改 10×10 海棠；GREYS 去掉 polished_andesite。\n- kit/corridor.py：half 默认改 1，half=2 只给画廊；_paint 换成配方 30；廊墙窗从 1×2 的 pale_oak_fence 改 2×2 漏窗；每 6 格的 lantern 改 light 方块。\n- kit/things.py：screen、stone_table、well、swing 换成配方 35、31、37、38；lamp（石灯）不要立在园路边。"
+  }
+ ],
+ "avoid": [
+  "整根红柱、红挂落、红坐槛：与宋明制度和现存苏州都不合，会一眼看成北方宫苑或影视城。",
+  "庭院铺灰白两色方砖棋盘格：文震亨明说庭际不可铺细方砖，两色相间更像国际象棋盘。",
+  "用铁栏杆当漏窗：远看是牢窗。铁栏杆与栅栏相间会互相断开，也拼不出花纹。",
+  "逐格随机换 calcite、diorite、苔砖来做旧：远看是撒胡椒，而且墙身中段先坏，与实际相反。",
+  "瓦砌金钱、梅花、鱼鳞漏墙：计成、文震亨都点名反对。",
+  "花街里嵌鹤、鹿、狮：《园冶》明说要忌。",
+  "玻璃门窗：明代是明瓦或纸，玻璃是后来的事。",
+  "翠绿、祖母绿色的彩画或栏杆：铜砷绿颜料是十九世纪才有的，青绿只用偏蓝灰的 warped、dark_prismarine。",
+  "路边立石灯笼、成排挂红圆灯笼：前者是日本庭园的印象，后者是现代灯会；石灯在明代文献里只见于佛室案头。",
+  "围屏、六扇八扇折屏当书斋主屏：文震亨列为不入品，用单面插屏。",
+  "三孔石桥、桥上建亭、朱漆万字桥栏：文震亨逐条列为忌。",
+  "把漏窗、月洞门开在外围墙上：窗外门外没有景，也破坏先藏后露。",
+  "3×3 的圆门或八角门：两者在方块上完全相同；圆至少 4 宽。",
+  "同一条廊从头到尾一个剖面、全宽 5 格：既违「更互其制」，也比真实宽近三倍。",
+  "总宽 3 格的廊两侧都做坐槛：走道只剩 1 格。",
+  "树脂砖、绯红木、去皮金合欢作木色或砖色：实测分别为亮橙、洋红、橙红。",
+  "light_gray_concrete_powder 贴着水放：放下即变成 light_gray_concrete，颜色变深（服务器实测）；离水 2 格以内改用别的灰。",
+  "混凝土粉、沙砾放在门窗洞上方或悬空处：会坠落。",
+  "1.21.4 里用内联写法 text:{text:\"…\"}：命令成功但文字为空；必须写成 JSON 字符串。",
+  "用木栅栏门、木活板门做玩家够得到的挂落和栏板：右键会打开，图案就乱了；要用就选 iron_trapdoor 或展示实体。",
+  "透空的万字窗单独立在两面都能走到的墙上：背面看方向相反，公开服务器也容易被误会。",
+  "展示实体共面重叠：会闪烁；锚点埋在实心方块里会发黑，需要写 brightness。",
+  "空服务器上验收落沙、水流、schedule function：1.21.4 默认无人 60 秒后暂停运行，看起来一切正常其实没有计算；验收时要有玩家在线，或把 pause-when-empty-seconds 设为 −1。"
+ ],
+ "open_questions": [
+  "时间切面要先定：惊梦当日（园子只是半旧）还是拾画之时（丽娘死后三年）。坟、梅花观、倒了的篱门、裙拖秋千只属于后者。规划已含坟与观，我按拾画取荒废程度：西侧重、入口轻。",
+  "横匾按明代自右向左写「亭丹牡」，现代观众可能误读。可改用竖匾避开读向；这是审美选择，请拍板。",
+  "万字纹是否要用：明代闺阁确有，但公开服务器有误会风险。不放也不影响复刻。",
+  "汉字在 text_display 里的真实宽度没有核实（客户端字形文件不在 jar 内），匾板尺寸需进游戏量一次。",
+  "沧浪亭、怡园复廊宽度，留园爬山廊坡度，明代秋千丈尺，井栏官方尺寸，都没有查到可靠数据，现值为经验。",
+  "万历年间江南私家园林廊子的彩画没有直接实物；包袱与箍头的布局借自东山凝德堂等厅堂，箍头与枋心的比例来自清式，属推断。",
+  "碑文：秘議既说「留下有碑記」，又说「沒字碑」。我取留白；若要写字，应标明是拟题。",
+  "南宋南安府（今江西大余）的地方做法没有查，全部按明代江南处理，剧文中的粉墙、画廊、雕阑与此不矛盾。",
+  "《园冶》《长物志》都比 1598 年晚二三十年，当作同一时代使用；若要更早的图像依据，可查万历刻本《牡丹亭》插图里的栏杆、屏风、湖石，我没有逐幅核对。",
+  "武康石的颜色和对应方块没有核实，主厅前庭暂用 polished_andesite 与 polished_tuff 大石板。",
+  "《止园记》、洞门真实尺寸、古井尺寸三处只见到搜索摘录，没有读到原页；引用前最好再核一次。",
+  "水廊、转角屋面、磨砖照壁、颓垣序列、招幡没有单独渲染，建成后需看图复核；落沙与水流因测试服暂停也没有验证。"
+ ]
+}

@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 *.egg-info/
 .env
+.venv/
+output/
+.pytest_cache/
+.ruff_cache/
