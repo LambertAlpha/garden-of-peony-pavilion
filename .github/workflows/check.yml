@@ -1,4 +1,4 @@
-name: 验收
+name: check
 
 on:
   push:

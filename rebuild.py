@@ -3,7 +3,7 @@
     uv run rebuild.py check                         在内存里把园子建出来，跑全部验收（--site 网站目录 连网站上的引文、字形、园图一起核）
     uv run rebuild.py render                        按各处的机位出一套图，放在 output/
     uv run rebuild.py render mu_dan tai_hu          只出这几处
-    uv run rebuild.py map                           量出一张白描园图，写进 docs/总平面.svg（--site 网站目录 顺带更新网站上的那张）
+    uv run rebuild.py map                           量出一张白描园图，写进 docs/site-plan.svg（--site 网站目录 顺带更新网站上的那张）
     uv run rebuild.py datapack <目录>/peony-garden   导出成数据包，目录名随意；建新世界时从「数据包」一栏放进去，再执行 /function peony:build
     uv run rebuild.py build --server <服务器目录>    建进本机正在运行的服务器：先看那块地、备份旧存档，建完读回来逐格对照
     uv run rebuild.py restore --server <服务器目录>  换回这台服务器最近一份备份，造了一半的跳过（服务器要先停；现在的存档改名留着）
@@ -85,13 +85,13 @@ def render(a):
 def draw(a):
     whole = a.only is None
     if not whole and (not a.out or a.site):
-        sys.exit("只建几处画出来的图缺了别处，不能盖掉 docs/总平面.svg 和网站上的那张：用 --out 写到别的地方，也不要加 --site")
+        sys.exit("只建几处画出来的图缺了别处，不能盖掉 docs/site-plan.svg 和网站上的那张：用 --out 写到别的地方，也不要加 --site")
     from render import plan
-    out = a.out or HERE / "docs" / "总平面.svg"
+    out = a.out or HERE / "docs" / "site-plan.svg"
     m = plan.survey(make(only=_keys(a.only), quiet=True))
     plan.svg(m, out)
     if whole:
-        plan.refresh(HERE / "docs" / "总平面.md")
+        plan.refresh(HERE / "docs" / "site-plan.md")
     if a.site:
         plan.site(m, a.site)
     print(out)
@@ -138,7 +138,7 @@ def main():
         os.nice(5)                                    # 让着机器上别的活
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    backups = HERE.parent / f"{HERE.name}-交付物" / "存档备份"
+    backups = HERE.parent / f"{HERE.name}-backups"
     q = sub.add_parser("check")
     q.add_argument("--only")
     q.add_argument("--site", help="网站仓库的目录：连网站上的引文、字形、园图一起核（只读，不改）")
@@ -153,7 +153,7 @@ def main():
     q.add_argument("--columns", type=int, default=2)
     q.set_defaults(run=render)
     q = sub.add_parser("map")
-    q.add_argument("--out", help="写在哪里，不写就是 docs/总平面.svg；带 --only 的时候一定要写")
+    q.add_argument("--out", help="写在哪里，不写就是 docs/site-plan.svg；带 --only 的时候一定要写")
     q.add_argument("--site", help="网站仓库的目录：更新其中的 public/plan.svg 与 src/data/plan.json")
     q.add_argument("--only")
     q.set_defaults(run=draw)

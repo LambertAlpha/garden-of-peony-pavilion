@@ -1,6 +1,6 @@
 """引文对不对：文档和注释里引剧本的句子，都要在剧本里逐字找得到。
 
-剧本全文在 docs/考证/牡丹亭.txt。标了齣名的——「牡丹亭畔，芍藥闌邊」（《驚夢》）、尋夢「轉過鞦韆」这两种写法都认——要在那一齣里找到；
+剧本全文在 docs/research/peony-pavilion.txt。标了齣名的——「牡丹亭畔，芍藥闌邊」（《驚夢》）、尋夢「轉過鞦韆」这两种写法都认——要在那一齣里找到；
 没标齣名、却和剧本里某一句只差一两个字（写错、漏掉、多出）的，多半是记错了，也报出来。别的书（《長物志》《園冶》）不在这里核。省略号断开的句子逐段核。
 真刻到匾、联、牌位、竹子上的字不在「」里，另由 engraved 核。
 """
@@ -11,7 +11,7 @@ from itertools import groupby
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLAY = ROOT / "docs" / "考证" / "牡丹亭.txt"
+PLAY = ROOT / "docs" / "research" / "peony-pavilion.txt"
 SAME = str.maketrans("躱挂䕷着垜箇裏脚煖艸闌疎牀迴峯遶輭帯旛覩卷於沈菴綉", "躲掛蘼著垛個裡腳暖草欄疏床回峰繞軟帶幡睹捲于沉庵繡")
 DROP = str.maketrans({"鞦": "秋", "韆": "千"})
 QUOTE = re.compile(r"「((?:[^「」]|「[^「」]*」)+)」")
@@ -121,7 +121,7 @@ def engraved(words):
 
 def files():
     """要核的文件：在用的文档和代码（旧稿不算）"""
-    docs = [p for p in ROOT.glob("docs/*.md")] + [ROOT / "README.md"]
+    docs = [*ROOT.glob("docs/*.md"), *ROOT.glob("README*.md")]
     code = [p for d in ("sites", "kit", "landscape", "config", "checks") for p in (ROOT / d).glob("*.py")]
     return [p for p in docs + code if p.exists()]
 

@@ -18,7 +18,7 @@ package = false
 
 [tool.ruff]
 line-length = 190
-exclude = ["output", "docs/旧稿"]
+exclude = ["output", "docs/archive"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B", "I"]

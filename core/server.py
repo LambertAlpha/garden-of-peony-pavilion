@@ -33,7 +33,7 @@ STATE = "storage peony:state"
 WHAT = {None: "造园以前的样子", 0: "造了一半的园子", 1: "造好的园子"}                         # 存档里记的 done（core/steps.py）
 SLIP = "peony-backup.json"                                           # 每份备份里夹一张小条：哪台服务器的、什么时候备的、里头是什么。两台服务器的存档多半都叫 world，不夹这一张就分不出来。
                                                                      # 1.21.4 开档时只查有没有软链接，不认得的文件不理会；换回去的时候也不带上它
-HALF = ".没抄完"                                                      # 抄到一半的叫这个名字
+HALF = ".partial"                                                      # 抄到一半的叫这个名字
 STOPS = [getattr(signal, k) for k in ("SIGINT", "SIGTERM", "SIGHUP") if hasattr(signal, k)]            # Ctrl+C、kill、关掉终端窗口（Windows 没有这一种）
 
 RESTART = """水色、草色这一回还变不了：这个存档头一次放进数据包，服务器要重启一次才认得新的群系。园子照样能建，建完以后——
@@ -218,7 +218,7 @@ def save(rc, care, home, world, folder):
 
 
 def copy(a, b, slip=None):
-    """抄完了才叫这个名字：半路断了，留下的只是一个「没抄完」。slip 是要夹进去的小条；a 里头原来夹着的不带过去"""
+    """抄完了才叫这个名字：半路断了，留下的只是一个 .partial。slip 是要夹进去的小条；a 里头原来夹着的不带过去"""
     tmp = b.with_name(b.name + HALF)
     tmp.mkdir()                                                      # 已经有了，就是别人正往里抄：停在这里，不碰它
     try:
@@ -377,7 +377,7 @@ def newest(world, home, folder):
 def restore(server, backups, pick=None):
     """从备份恢复：服务器要先停。现在的存档改个名字留着，不删；存档没了、坏了，照样换得回来。没指明哪一份（pick），就替人挑（newest）。
 
-    断在哪一步都不丢东西：抄的时候两头都没有动；改名的那一下断了，旧的叫「换下来的」，新的叫「正在恢复」，再来一遍就换好
+    断在哪一步都不丢东西：抄的时候两头都没有动；改名的那一下断了，旧的叫 replaced，新的叫 restoring，再来一遍就换好
     """
     home, world, _ = place(server)
     if held(world):
@@ -385,7 +385,7 @@ def restore(server, backups, pick=None):
     folder = Path(backups).expanduser()
     src = Path(pick).expanduser() if pick else newest(world, home, folder)
     src = (src if src.is_dir() or not (folder / src.name).is_dir() else folder / src.name).resolve()
-    new = world.with_name(world.name + "-正在恢复")
+    new = world.with_name(world.name + "-restoring")
     if not (src / "level.dat").exists():
         raise SystemExit(f"这不是一份存档（里头没有 level.dat）：{src}")
     if within(world, src):
@@ -396,9 +396,9 @@ def restore(server, backups, pick=None):
         raise SystemExit(f"这是上回恢复到一半留下的，再恢复一回会先把它清掉：{src}\n不是非它不可，就去掉 --from 再来一遍；真要用它，先给它改个名字，再用 --from 指明。什么都没有动")
     if pick:
         print(f"要换回去的：{src.name}　{about(src, home)[2]}")
-    aside = world.with_name(f"{world.name}-换下来的-{time.strftime('%Y%m%d-%H%M%S')}")
+    aside = world.with_name(f"{world.name}-replaced-{time.strftime('%Y%m%d-%H%M%S')}")
     while aside.exists():
-        aside = aside.with_name(aside.name + "-又")
+        aside = aside.with_name(aside.name + "-again")
     try:
         for p in (new, new.with_name(new.name + HALF)):              # 上回断在半路留下的
             shutil.rmtree(p, ignore_errors=True)

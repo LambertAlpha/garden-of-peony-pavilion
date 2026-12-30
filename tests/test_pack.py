@@ -237,8 +237,8 @@ def test_being_stopped_while_swapping_puts_the_old_one_back(tmp_path, monkeypatc
     now, two = tree(tmp_path), [f"{steps.PARTS}/data/peony/function/p/00.mcfunction", f"{steps.PARTS}/pack.mcmeta"]
     assert k == (len(new) + 1) * (4 if old else 2) and now["peony-garden/data/peony/function/build.mcfunction"] == "say 新的\n".encode()          # 说明那一张两边都有
     assert now.keys() == {*(f"peony-garden/{p}" for p in new if "/p/" not in p), *two}
-    (mine / export.BUSY / "旧/data").mkdir(parents=True)
-    (mine / "data/peony").rename(mine / export.BUSY / "旧/data/peony")
+    (mine / export.BUSY / "old/data").mkdir(parents=True)
+    (mine / "data/peony").rename(mine / export.BUSY / "old/data/peony")
     export.write(new, mine)
     assert tree(tmp_path) == now
 

@@ -402,7 +402,7 @@
   },
   {
    "topic": "楼梯方块朝向",
-   "rule": "stairs 的 facing 是高的一侧。北檐瓦 facing=south，南檐 north，西檐 east，东檐 west。仓库 docs/工程架构.md 第 22–27 行写 facing=south 是低端朝南，这是反的，照它写会整片屋面倒坡。",
+   "rule": "stairs 的 facing 是高的一侧。北檐瓦 facing=south，南檐 north，西檐 east，东檐 west。仓库 docs/architecture.md 第 22–27 行写 facing=south 是低端朝南，这是反的，照它写会整片屋面倒坡。",
    "source": "1.21.4 游戏模型文件核对",
    "applies_to": "全部瓦面",
    "confidence": "sourced"
@@ -511,7 +511,7 @@
   },
   {
    "name": "19 对现有代码的改法与可复用的参考实现",
-   "recipe": "参考实现是自包含的纯 Python，输出 {(x,y,z): 方块状态}，可直接搬进 kit/ 或逐格 fr.set：\njnroof.py（剖面表、corner、rings、hips、ridge、finial、cuanjian、xieshan、liangpo、danpo、polygon、octagon、hexagon、mirror、transpose）\n同目录 sites.py（各座建筑）、oct8.py（八柱亭）、boat.py（石舫与廊）、final_check.py（状态校验）。\nkit/roof.py 要改五处：\n1. rise() 换成配方 02 的 P 表。\n2. Tiles.board_slab 由 dark_oak_slab[type=top] 换成 spruce_trapdoor[half=top,open=false]，facing 按檐口方向，只铺最外两圈。\n3. 去掉 LIFTS 对角部整片加高的做法，改为铺平后覆盖写入配方 04–06 的图案。\n4. 戗脊在 F、T 环下面用 deepslate_tiles，不用 polished_deepslate 整块。\n5. finial() 的 lightning_rod 换成方宝顶或 heavy_core。\nkit/timber.py：细柱脚下加 andesite_wall；hanging() 不再默认给牡丹亭、庵观、闺塾。\nWorld.finish()：给翘尖加锁定名单，跳过 shape 重算。\ndocs/工程架构.md 第 22–27 行的 facing 说明要改正。"
+   "recipe": "参考实现是自包含的纯 Python，输出 {(x,y,z): 方块状态}，可直接搬进 kit/ 或逐格 fr.set：\njnroof.py（剖面表、corner、rings、hips、ridge、finial、cuanjian、xieshan、liangpo、danpo、polygon、octagon、hexagon、mirror、transpose）\n同目录 sites.py（各座建筑）、oct8.py（八柱亭）、boat.py（石舫与廊）、final_check.py（状态校验）。\nkit/roof.py 要改五处：\n1. rise() 换成配方 02 的 P 表。\n2. Tiles.board_slab 由 dark_oak_slab[type=top] 换成 spruce_trapdoor[half=top,open=false]，facing 按檐口方向，只铺最外两圈。\n3. 去掉 LIFTS 对角部整片加高的做法，改为铺平后覆盖写入配方 04–06 的图案。\n4. 戗脊在 F、T 环下面用 deepslate_tiles，不用 polished_deepslate 整块。\n5. finial() 的 lightning_rod 换成方宝顶或 heavy_core。\nkit/timber.py：细柱脚下加 andesite_wall；hanging() 不再默认给牡丹亭、庵观、闺塾。\nWorld.finish()：给翘尖加锁定名单，跳过 shape 重算。\ndocs/architecture.md 第 22–27 行的 facing 说明要改正。"
   },
   {
    "name": "20 建完后的自检断言",

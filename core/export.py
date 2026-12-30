@@ -260,7 +260,7 @@ def contents(w, plan, stops=(), dist=None, title="牡丹亭", line="裊晴絲吹
 
 
 OURS = ("data/peony", "data/garden", "data/minecraft/tags/function/tick.json", "data/minecraft/tags/function/load.json", "pack.mcmeta")
-BUSY = ".正在写"                                                                  # 写的时候用的小间，写完就没有了；还在，就是上一回断在半路
+BUSY = ".writing"                                                                  # 写的时候用的小间，写完就没有了；还在，就是上一回断在半路
 
 
 def rooms(folder):
@@ -289,12 +289,12 @@ def write(files, folder):
         for home, some in homes.items():
             shutil.rmtree(home / BUSY, ignore_errors=True)
             for path, data in some.items():
-                f = home / BUSY / "新" / path
+                f = home / BUSY / "new" / path
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_text(("\n".join(data) if isinstance(data, list) else json.dumps(data, ensure_ascii=False, indent=2)) + "\n", encoding="utf-8", newline="\n")
         for home in homes:
             for p in OURS:
-                for a, b in ((home / p, home / BUSY / "旧" / p), (home / BUSY / "新" / p, home / p)):
+                for a, b in ((home / p, home / BUSY / "old" / p), (home / BUSY / "new" / p, home / p)):
                     if a.exists():
                         b.parent.mkdir(parents=True, exist_ok=True)
                         moved.append((a, b))

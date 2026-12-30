@@ -349,7 +349,7 @@ def write(path, t):
 
 
 def svg(m, path):
-    """单张可看的图：线条、编号、名字、方向、比例。docs/总平面.svg"""
+    """单张可看的图：线条、编号、名字、方向、比例。docs/site-plan.svg"""
     font = "'Noto Serif CJK SC','Songti SC','Source Han Serif SC',serif"
     t = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{X0 - 6} {Z0 - 6} {X1 - X0 + 13} {Z1 - Z0 + 17}" font-family="{font}">',
          f'<rect x="{X0 - 6}" y="{Z0 - 6}" width="{X1 - X0 + 13}" height="{Z1 - Z0 + 17}" fill="{PAPER}"/>', *lines(m)]
@@ -380,7 +380,7 @@ FACE = {"north": "北", "south": "南", "east": "东", "west": "西"}
 
 
 def table():
-    """各处坐标的 Markdown 表：docs/总平面.md 里那一张"""
+    """各处坐标的 Markdown 表：docs/site-plan.md 里那一张"""
     spots = {q.key: q for q in P.SITES + P.EXTRAS}
     out = ["| 序 | 处 | 键名 | 中心 (x, z) | 朝向 | 站立处 y | 占地 | 来历 | 依据 |", "|---|---|---|---|---|---|---|---|---|"]
     for n, k in enumerate(STOPS, 1):
