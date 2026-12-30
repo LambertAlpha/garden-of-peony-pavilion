@@ -46,6 +46,7 @@ class Game:
     def __init__(self, fn, marks):
         self.fn, self.players, self.things, self.scores, self.store, self.born = fn, [], [], {}, {}, Counter()
         self.reach = lambda at: bool(self.players)
+        self.now, self.ms, self.wall = 0, 50, (59999968,) * 2 + (0, 0)                # 钟走到几毫秒；一刻要几毫秒；世界边界：(从几格宽, 到几格宽, 几时起, 用几毫秒)
         for m in marks:
             self.run(m)
 
@@ -54,6 +55,7 @@ class Game:
         return Counter(t for e in self.things if e.kind == "block_display" for t in e.tags if t != "peony")
 
     def call(self, name, me=None, at=(0, 0, 0), args=None):
+        self.now += self.ms * (name == "near/tick")
         try:
             for c in self.fn[name]:
                 self.run(re.sub(r"\$\((\w+)\)", lambda m: args[m[1]], c[1:]) if c[0] == "$" else c, me, at)
@@ -90,8 +92,9 @@ class Game:
         if q[0] == "data":
             return dig(self.store, q[3]) is not None
         a = self.scores.get(self.score(q[1:3], me))
-        if q[3] == "=":
-            return a is not None and a == self.scores.get(self.score(q[4:6], me))
+        if q[3] in ("=", ">="):
+            b = self.scores.get(self.score(q[4:6], me))
+            return None not in (a, b) and (a == b or q[3] == ">=" and a > b)
         lo, _, hi = q[4].partition("..") if ".." in q[4] else (q[4], "", q[4])
         return a is not None and float(lo or "-inf") <= a <= float(hi or "inf")
 
@@ -122,7 +125,8 @@ class Game:
             return
         k, was = self.score(q, me), self.scores.get(self.score(q, me), 0)
         other = self.scores.get(self.score(q[3:], me), 0) if do == "operation" else int(q[2])
-        self.scores[k] = {"set": other, "add": was + other, "remove": was - other, "operation": max(was, other) if q[2] == ">" else other}[do]
+        done = {">": max(was, other), "+=": was + other, "-=": was - other, "/=": was // (other or 1)}.get(q[2], other) if do == "operation" else 0
+        self.scores[k] = {"set": other, "add": was + other, "remove": was - other, "operation": done}[do]
 
     def _data(self, q, me, at):
         do, q0, where, path, *q = q
@@ -140,6 +144,13 @@ class Game:
         args = None if not q else dig(self.store, q[3]) if q[1] == "storage" else next((dig({"data": e.data}, q[3]) for e in self.pick(q[2], me, at)), None)
         if args or not q:                                             # 要的参数没有，就叫不动
             self.call(name.removeprefix("peony:"), me, at, args)
+
+    def _worldborder(self, q, me, at):
+        a, b, start, long = self.wall
+        size = a + (b - a) * min((self.now - start) / long, 1) if long else b
+        if q[0] == "set" and float(q[1]) != size:
+            self.wall = size, float(q[1]), self.now, int(q[2]) * 1000 if q[2:] else 0
+        return int(size + .5)
 
     def _return(self, *_):
         raise Return

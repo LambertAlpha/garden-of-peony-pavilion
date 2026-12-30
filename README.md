@@ -90,15 +90,15 @@ This much detail is hard on the computer. These are the frames per second measur
 
 | | Shaders off | Shaders on (Complementary Reimagined) |
 |---|---|---|
-| Everything | 49 (33) | 13 (8) |
-| Fewer | 77 (38) | 19 (14) |
-| Fewer still | 107 (98) | 29 (25) |
-| No small pieces at all | 101 (101) | 31 (28) |
+| Everything | 59 (41) | 14 (10) |
+| Fewer | 84 (66) | 21 (15) |
+| Fewer still | 109 (106) | 24 (18) |
+| No small pieces at all | 103 (102) | 29 (23) |
 
-The default is everything: this garden aims first to look right, then to run fast. Once the computer heats up, the numbers drop by another 20 to 30 percent. If it does not run smoothly, try these in order:
+By default you see as much as the computer can keep up with. When you walk in, the most important pieces appear first and the rest fill in over about twenty seconds; if the game falls behind, it goes back to fewer by itself and tries again later. This garden aims first to look right, then to run fast. Once the computer heats up, the numbers drop by another 20 to 30 percent. If it does not run smoothly, try these in order:
 
 1. Turn off shaders first; that makes the biggest difference.
-2. If it is still not smooth, type `/trigger peony.fine set 2`. Nothing near you goes missing, but there are fewer flowers and less railing carving in the distance. With `set 3`, distant roof ridges and tiles go missing too.
+2. If it is still not smooth, type `/trigger peony.fine set 2`. In the distance there are fewer flowers and less railing carving, and some roof ridges and tiles go missing. With `set 3`, only what is near you and the larger pieces are left.
 3. If you must have shaders, turn off Entity Shadows under Performance Settings in the shader settings. This gains a frame or two per second, and from then on the small pieces have no shadows.
 
 The launcher's default 2 GB of memory is enough for the game; raising it to 4 GB does not make it faster.
@@ -132,11 +132,12 @@ The command first runs all the checks, then looks at the land, backs up the save
 - **If there is anything else on that land, it does nothing.** The garden takes up x −44 to 163 and z −44 to 133, and everything already in there is cleared away. If there are buildings, chests with things in them, or animals someone keeps, it lists them one by one and then stops. If you are sure you want none of it, add `--force`.
 - **If the backup cannot be made, it does nothing.** The whole save is copied to `<repository name>-backups/`, next to the repository folder. To put it somewhere else, add `--backup <folder>`.
 - **The rules of the whole world change too:** peaceful difficulty, time stopped in the morning, no rain, no mobs spawning, no plants growing, and the spawn point moved to the main gate. The difficulty lasts only until the next time the server restarts; to keep it peaceful for good, write `difficulty=peaceful` in `server.properties`. If you do not want these changes, add `--keep-rules`; then the plants grow wild and there are monsters at night.
+- **The world border serves as a clock.** While someone is in the garden, the border closes in by up to 100,000 blocks (it starts out about 60 million blocks wide). That is the only way the data pack can tell how much real time has passed, and so whether the game is keeping up. When everyone has left, the border goes back. If you have set a border of your own, it is left alone.
 - **People outside the garden are not disturbed.** Anyone standing on the building site is moved to the main gate.
 
 If `A single server tick took 60.00 seconds` appears in the log, the computer could not keep up and the server stopped itself. Write `max-tick-time=-1` in `server.properties`, restart, and run the command again; it builds from the beginning.
 
-When many people come, each of them sees fewer small pieces, so that the server can keep up. With six people walking around separately, the server needs 38 milliseconds for one tick; as long as it is no more than 50, there is no lag.
+When many people come, each of them sees fewer small pieces, so that the server can keep up. With six people walking around separately, the server needs about 45 milliseconds for one tick; as long as it is no more than 50, there is no lag.
 
 ## Go back
 

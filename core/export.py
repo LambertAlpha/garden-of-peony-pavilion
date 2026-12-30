@@ -165,7 +165,7 @@ BIOME = {"has_precipitation": True, "temperature": .7, "downfall": .8,
          "spawners": {}, "spawn_costs": {}, "carvers": [], "features": []}
 
 
-# 窗格花叶放多少，各人自己挑：聊天栏里的字，挑了以后回的话。依次是 mount.LISTS 的三张单子
+# 窗格花叶放多少，各人自己挑：聊天栏里的字，挑了以后回的话。依次是 mount.LISTS 的头三张单子，后头的只给人多、机器慢的时候用
 FINE = {"全放": "望得見的細件都放出來", "少放些": "遠處細小的先不放。要改回來：/trigger peony.fine set 1", "再少些": "只放近處的和大件的。要改回來：/trigger peony.fine set 1"}
 
 
@@ -234,7 +234,8 @@ def contents(w, plan, stops=(), dist=None, title="牡丹亭", line="裊晴絲吹
     runs = mount.scans(TAG, "peony")
     runs["near/ask"] += [f"execute if score @s peony.pick matches {k} run tellraw @s " + _json(text=t, color="gray") for k, t in enumerate(FINE.values(), 1)]
     hooks = {"tick": ["peony:near/tick"], "load": ["peony:near/load"]}
-    runs["near/load"] = [f"scoreboard objectives add peony.{k} dummy" for k in ("near", "was", "list", "pick")] + ["scoreboard objectives add peony.fine trigger"]
+    runs["near/load"] = [f"scoreboard objectives add peony.{k} dummy" for k in ("near", "was", "list", "pick")]
+    runs["near/load"] += ["scoreboard objectives add peony.fine trigger", "function peony:near/still"]
     built, op = "data storage peony:state {done:1b}", "/function peony:build"
     hello = [f"execute unless {built} unless data storage peony:state step unless entity @s[tag=peony_told] run tellraw @s " + _json(text="", extra=[
         {"text": "這塊地上要造一座牡丹亭的園子，眼下還沒有動工。有管理權限的人輸入　", "color": "gray"},

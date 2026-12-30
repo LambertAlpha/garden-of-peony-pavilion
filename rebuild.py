@@ -23,6 +23,7 @@ import signal
 import subprocess
 import sys
 import time
+from contextlib import suppress
 from pathlib import Path
 
 if __name__ == "__main__" and not sys.flags.utf8_mode and locale.getencoding().lower() not in ("utf-8", "utf8"):
@@ -134,7 +135,7 @@ def restore(a):
 
 
 def main():
-    if hasattr(os, "nice"):                           # Windows 没有
+    with suppress(AttributeError, OSError):           # Windows 没有这一句，别的系统偶尔也不许
         os.nice(5)                                    # 让着机器上别的活
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)

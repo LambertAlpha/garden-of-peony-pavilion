@@ -27,6 +27,8 @@ POND = 8, 5                                                                     
 AFOOT, AFLOAT = 4, 6.2                                                            # 离地上哪一片的当中这么近，就算站在那一片里；没有，离水面上哪一片这么近，就算在水面上；再没有就是飞起来了
 TALL, HIGHER = 1.62, 2.7                                                          # 人眼离脚底多高；跳起来、镜头跟在身后时有多高
 FEW, MANY, MORE = 8, 64, 512                                                      # 一件从一片里看，最少最多放几条线；近处的大件常常只露出一道边，一条都没通的，再多试到这么多条
+SIZE, WIDE = 3.2, 16 / 3                                                          # 枝叶隔远了，几格见方的一小方并成一件替身（kit/afar.py）；摆的时候几格见方归一组（core/mount.py）。
+                                                                                  # 都是十六的整分，一组不会跨在两个区块上
 RAYS, SLACK = 1_000_000, .6                                                       # 每一片往四面八方撒几条线；细件占的格子放宽多少再对
 ALL, LOW, HIGH = 1, 2, 3                                                          # 一格里挡不挡视线：整格、下半格、上半格
 
@@ -278,7 +280,16 @@ def heap(w, ds):
     r = np.sqrt(np.max([((e[:, :, 0] + p * e[:, :, 1] + q * e[:, :, 2]) ** 2).sum(1) for p in (1, -1) for q in (1, -1)], 0))
     ball = np.column_stack([mid, (r + 1e-3) ** 2])[items].astype(np.float32)              # 放宽一毫米，粗筛只许多放、不许错筛
     return Heap(m, head, items, F, np.linalg.inv(F), t, lo, hi, mid, A, np.array([d.get("upto", 1e9) for d in ds], float),
-                np.array([d.get("swap", (0, 0, 0, 0)) for d in ds], float) - (*w.o, 0), ball)
+                np.array([trade(d) if "swap" in d else (0, 0, 0, 0) for d in ds], float) - (*w.o, 0), ball)
+
+
+def trade(d):
+    """分远近两档的，照哪一点量、几格以内用它（负的是几格以外用它）。整朵的花照自己那一点；枝叶、石皮照它落在的那一大方的当中，一组才换得齐。
+    大方里的叶子离当中能偏得更远，换档的远近就放宽一小方，免得贴着眼睛的那几片早早换成了替身"""
+    *c, r = d["swap"]
+    if "one" in d:
+        return *c, r
+    return *((math.floor(v / WIDE) + .5) * WIDE for v in c), r + math.copysign(SIZE, r)
 
 
 class Zones(NamedTuple):

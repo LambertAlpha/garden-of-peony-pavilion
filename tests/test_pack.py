@@ -274,3 +274,15 @@ def test_it_starts_on_a_chinese_windows(tmp_path):
         pytest.skip("这台机器没有 GBK 的环境")
     out = subprocess.run([sys.executable, str(HERE / "rebuild.py"), "restore", "--server", str(tmp_path)], env=env, capture_output=True)
     assert "这里没有 server.properties" in out.stderr.decode("utf-8") and out.returncode == 1
+
+
+def test_it_goes_on_when_it_may_not_step_aside(tmp_path, monkeypatch):
+    """降低优先级只是让着别的活，系统不许也照样往下走"""
+    import rebuild
+
+    def no(_):
+        raise PermissionError(1, "Operation not permitted")
+    monkeypatch.setattr(os, "nice", no)
+    monkeypatch.setattr(sys, "argv", ["rebuild.py", "restore", "--server", str(tmp_path)])
+    with pytest.raises(SystemExit, match="这里没有 server.properties"):
+        rebuild.main()
