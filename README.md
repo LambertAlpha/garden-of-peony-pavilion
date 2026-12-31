@@ -137,6 +137,8 @@ The command first runs all the checks, then looks at the land, backs up the save
 
 If `A single server tick took 60.00 seconds` appears in the log, the computer could not keep up and the server stopped itself. Write `max-tick-time=-1` in `server.properties`, restart, and run the command again; it builds from the beginning.
 
+If you play full screen on the same Mac that runs the server, macOS turns on Game Mode: the game gets the processor first and everything else is held back, the server included. The small pieces then appear late, and you may be pulled back while you move. Move the pointer to the top of the screen, click the game controller in the menu bar and turn Game Mode off, or play in a window.
+
 When many people come, each of them sees fewer small pieces, so that the server can keep up. With six people walking around separately, the server needs about 45 milliseconds for one tick; as long as it is no more than 50, there is no lag.
 
 ## Go back
