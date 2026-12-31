@@ -237,8 +237,8 @@ def test_being_stopped_while_swapping_puts_the_old_one_back(tmp_path, monkeypatc
     now, two = tree(tmp_path), [f"{steps.PARTS}/data/peony/function/p/00.mcfunction", f"{steps.PARTS}/pack.mcmeta"]
     assert k == (len(new) + 1) * (4 if old else 2) and now["peony-garden/data/peony/function/build.mcfunction"] == "say 新的\n".encode()          # 说明那一张两边都有
     assert now.keys() == {*(f"peony-garden/{p}" for p in new if "/p/" not in p), *two}
-    (mine / export.BUSY / "旧/data").mkdir(parents=True)
-    (mine / "data/peony").rename(mine / export.BUSY / "旧/data/peony")
+    (mine / export.BUSY / "old/data").mkdir(parents=True)
+    (mine / "data/peony").rename(mine / export.BUSY / "old/data/peony")
     export.write(new, mine)
     assert tree(tmp_path) == now
 
@@ -274,3 +274,15 @@ def test_it_starts_on_a_chinese_windows(tmp_path):
         pytest.skip("这台机器没有 GBK 的环境")
     out = subprocess.run([sys.executable, str(HERE / "rebuild.py"), "restore", "--server", str(tmp_path)], env=env, capture_output=True)
     assert "这里没有 server.properties" in out.stderr.decode("utf-8") and out.returncode == 1
+
+
+def test_it_goes_on_when_it_may_not_step_aside(tmp_path, monkeypatch):
+    """降低优先级只是让着别的活，系统不许也照样往下走"""
+    import rebuild
+
+    def no(_):
+        raise PermissionError(1, "Operation not permitted")
+    monkeypatch.setattr(os, "nice", no)
+    monkeypatch.setattr(sys, "argv", ["rebuild.py", "restore", "--server", str(tmp_path)])
+    with pytest.raises(SystemExit, match="这里没有 server.properties"):
+        rebuild.main()

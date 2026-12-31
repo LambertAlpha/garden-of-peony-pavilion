@@ -61,7 +61,7 @@ def now(garden):
 def test_the_map_in_the_documents_is_current(now, tmp_path):
     """字要一样；数字差一两个末位算同：换一台机器，sin、cos 的末位不一定一样"""
     plan.svg(now, tmp_path / "a.svg")
-    new, old = (f.read_text(encoding="utf-8") for f in (tmp_path / "a.svg", Path(__file__).parent.parent / "docs/总平面.svg"))
+    new, old = (f.read_text(encoding="utf-8") for f in (tmp_path / "a.svg", Path(__file__).parent.parent / "docs/site-plan.svg"))
     num = re.compile(r"-?\d+(?:\.\d+)?")
     assert num.sub("#", new) == num.sub("#", old), "uv run rebuild.py map"
     assert max((abs(float(a) - float(b)) for a, b in zip(num.findall(new), num.findall(old), strict=True)), default=0) < .021, "uv run rebuild.py map"

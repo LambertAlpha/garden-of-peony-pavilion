@@ -1,183 +1,191 @@
-# Garden of Peony Pavilion | 游园惊梦
+# Garden of Peony Pavilion | 遊園驚夢
 
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+
+> So every purple and every red is out in bloom, and all of it is left to a broken well and a fallen wall.
+>
 > 原來姹紫嫣紅開遍，似這般都付與斷井頹垣。
-> ——湯顯祖《牡丹亭》（1598）
+>
+> — Tang Xianzu (湯顯祖), *The Peony Pavilion* (《牡丹亭》), 1598
 
-照《牡丹亭》原文，在 Minecraft 里重建杜丽娘的后花园。
+This project rebuilds the back garden of Du Liniang (杜麗娘), the heroine of *The Peony Pavilion*, in Minecraft, following the text of the play.
 
-![从南边俯瞰全园](docs/图/全园.jpg)
+![The whole garden from above, seen from the south](docs/images/garden.jpg)
 
-园子没有一格是手摆的：先在内存里建成，量尺寸，替游人把路走一遍，出图看过，再一次写进游戏，写完读回来逐格对照。
+Not one block was placed by hand. The garden is first built in memory, measured, walked through the way a visitor would, and rendered as pictures to look at. Then it is written into the game in one go, read back, and compared block by block.
 
-![园图](docs/总平面.svg)
+![Garden map](docs/site-plan.svg)
 
-## 园子里有什么
+## What is in the garden
 
-二十二处，按戏里的次序排成一条走得通、不用跳的游线。
+There are 22 places, arranged in the order of the play along one route that you can walk without jumping.
 
-| 区 | 处 | 依据 |
+| Area | Places | Source in the play |
 |---|---|---|
-| 入园 | 门厅＊、小庭深院、闺塾、园门 | 「人立小庭深院」（驚夢）；「園門洞開，守花的都不在」（尋夢） |
-| 西园 | 断井颓垣、荼蘼花架、翠轩、画船、池馆 | 「朝飛暮捲，雲霞翠軒；雨絲風片，煙波畫船」（驚夢） |
-| 北岸 | 牡丹亭、芍药阑、秋千、太湖石 | 「牡丹亭畔，芍藥闌邊」（驚夢）；「捱過雕闌，轉過鞦韆」（尋夢） |
-| 石后 | 大梅树、荒坟、半亭、梅花庵观 | 「無人之處，忽然大梅樹一株」（尋夢）；「只見半亭瓦礫，滿地荊榛」（回生）；「割取後園，起座『梅花菴觀』」（鬧殤） |
-| 东岸南岸 | 濯缨水阁、曲廊亭＊、石舫＊、远香堂＊、听雨轩＊ | 「斷煙中見水閣摧殘，畫船拋躱」（拾畫） |
+| Entrance (入園) | Gate Hall\* (門廳), Small Courtyard (小庭深院), Schoolroom (閨塾), Garden Gate (園門) | "standing in a small, deep courtyard" (「人立小庭深院」, scene 10, 驚夢); "the garden gate stands wide open, and the flower keepers are all gone" (「園門洞開，守花的都不在」, scene 12, 尋夢) |
+| West garden (西園) | Broken Well and Fallen Wall (斷井頹垣), Bramble Rose Arbor (荼蘼花架), Green Hall (翠軒), Painted Boat (畫船), Pond Lodge (池館) | "clouds at dawn, rolled-up blinds at dusk, a green hall against a glowing sky; fine rain, light wind, a painted boat on hazy water" (「朝飛暮捲，雲霞翠軒；雨絲風片，煙波畫船」, scene 10) |
+| North shore (北岸) | Peony Pavilion (牡丹亭), Peony Railing (芍藥闌), Swing (鞦韆), Taihu Rocks (太湖石) | "by the Peony Pavilion, beside the peony railing" (「牡丹亭畔，芍藥闌邊」, scene 10); "past the carved railing, around the swing" (「捱過雕闌，轉過鞦韆」, scene 12) |
+| Behind the rocks (石後) | Great Plum Tree (大梅樹), Neglected Grave (荒墳), Half-Fallen Pavilion (半亭), Plum Blossom Shrine (梅花庵觀) | "where no one is about, suddenly a great plum tree" (「無人之處，忽然大梅樹一株」, scene 12); "nothing but a half-fallen pavilion in rubble, and thorn bushes all over the ground" (「只見半亭瓦礫，滿地荊榛」, scene 35, 回生); "take part of the back garden and build a 'Plum Blossom Shrine' there" (「割取後園，起座『梅花菴觀』」, scene 20, 鬧殤) |
+| East and south shores (東岸南岸) | Ribbon-Washing Water Pavilion (濯纓水閣), Winding Walkway Pavilion\* (曲廊亭), Stone Boat\* (石舫), Distant Fragrance Hall\* (遠香堂), Rain-Listening Hall\* (聽雨軒) | "through wisps of mist, the water pavilion in ruins, the painted boat cast aside" (「斷煙中見水閣摧殘，畫船拋躱」, scene 24, 拾畫) |
 
-带＊的五处原文没有：门厅是补建的，其余四处的名字和样子是借来的，多半借自苏州园林。戏里只写谁挨着谁、先看见什么后看见什么，不写尺寸，也不写东南西北，所以这座园子是照原文推出来的，不是照原样复原的。每一处的取舍写在 [原文考证](docs/原文考证.md)。
+The five places marked \* are not in the play. The Gate Hall was added; the other four borrow their names and looks, mostly from gardens in Suzhou. The play says only what stands next to what, and what comes into view first. It gives no sizes and no compass directions, so this garden was worked out from the text; it is not a restoration of an original. The choices made for each place are explained in [Textual research](docs/textual-research.md).
 
-## 安装
+## Install
 
-1. **Minecraft Java 版 1.21.4。** 版本要正好：在启动器里新建一个安装，版本选 1.21.4，开一次，让它下载好。别的版本，方块和命令的写法对不上。
-2. **[uv](https://docs.astral.sh/uv/getting-started/installation/)。** 它会替你装好 Python 和要用的几个库。
-3. **这个仓库。** 在 GitHub 页面上点 Code → Download ZIP，解压；会用 git 的直接 clone。
+1. **Minecraft Java Edition 1.21.4.** It has to be exactly this version. In the launcher, create a new installation, choose version 1.21.4, and start it once so that it downloads. In other versions, blocks and commands are written differently and do not match.
+2. **[uv](https://docs.astral.sh/uv/getting-started/installation/).** It installs Python and the few libraries this project needs.
+3. **This repository.** On the GitHub page, click Code → Download ZIP and unzip it; if you know git, just clone it.
 
-打开终端，进到仓库的目录里，往下的命令都在这里执行。第一次执行会自己下载要用的东西，要联网。
+Open a terminal and go to the repository folder. Run all the commands below from there. The first run downloads what it needs by itself, so you have to be online.
 
-在苹果芯片的 Mac 上跑通过。Windows、Linux 和 Intel 芯片的 Mac，该照顾的地方都照顾到了，但没有在那样的机器上试过。
+This has been run successfully on a Mac with Apple silicon. The code allows for Windows, Linux and Intel Macs wherever they need it, but it has not been tried on such machines.
 
-## 先看看
+## Take a look first
 
-不开游戏也能看。画一张牡丹亭，图在 `output/mu_dan.jpg`：
+You can look without starting the game. This draws the Peony Pavilion; the picture is `output/mu_dan.jpg`:
 
 ```bash
 uv run rebuild.py render mu_dan
 ```
 
-换一处，就换一个键名，都列在 [总平面](docs/总平面.md) 里。材质从本机装好的 1.21.4 里读，仓库里不带；游戏没有装在默认的地方，就先把环境变量 `MC_CLIENT_JAR` 指向 `versions/1.21.4/1.21.4.jar`。
+For another place, use another key; they are all listed in the [Site plan](docs/site-plan.md). The textures are read from the 1.21.4 installed on your computer and are not in this repository. If the game is not installed in the default location, first point the environment variable `MC_CLIENT_JAR` at the game's `versions/1.21.4/1.21.4.jar`.
 
-## 进去走走
+## Walk around in it
 
-1. 把园子导出成数据包：
+1. Export the garden as a data pack:
 
    ```bash
    uv run rebuild.py datapack output/peony-garden
    ```
 
-   要算半小时上下：六十多万件窗格、花叶，每一件从哪里望得见，都要先算好。屏幕上停在那里不动，是在算，不是坏了。算完，`output/` 里多出两个文件夹：`peony-garden` 是园子平日用的，`peony-parts` 只在造的时候用。
+   This takes about half an hour. There are more than 600,000 small pieces, such as window lattices, flowers and leaves, and for each one it first has to work out where it can be seen from. If the screen stands still, it is calculating, not broken. When it is done, there are two new folders in `output/`: `peony-garden` is what the garden uses from day to day, and `peony-parts` is used only while building.
 
-2. 开游戏，点「单人游戏」→「创建新的世界」，三页依次这样选：
-   - 「游戏」：游戏模式选创造，「允许作弊」开着。
-   - 「世界」：世界类型选「超平坦」，把「生成结构」关掉。不关，这块地上可能长出一座村子，造园看见地上有别的东西就不动手。
-   - 「更多」：点「数据包」，把 `peony-garden` 和 `peony-parts` 两个文件夹一齐拖进去，都从左边挪到右边，点「完成」。
+2. Start the game, click **Singleplayer** → **Create New World**, and set the three tabs one after another:
+   - **Game**: set Game Mode to Creative, with Allow Cheats on.
+   - **World**: set World Type to Superflat, and turn Generate Structures off. If you leave it on, a village may appear on this land, and the build does nothing when it finds anything else there.
+   - **More**: click Data Packs, drag the two folders `peony-garden` and `peony-parts` in together, move both from the left side to the right, and click Done.
 
-   游戏会提醒这个世界用了实验性设置，继续就是：数据包里带着一个自己的群系，春天的水色草色靠它。以后每次打开这个世界，也会再提醒一回。
+   The game warns you that this world uses experimental settings. Just continue: the data pack has a biome of its own, which gives the water and the grass their spring colors. You will see the warning again every time you open this world.
 
-3. 进去以后按 T 打开聊天栏，点那行金色的字，再按回车；或者自己输入：
+3. Once you are in the world, press T to open chat, click the line of gold text, and press Enter; or type this yourself:
 
    ```
    /function peony:build
    ```
 
-几十秒就造好了，人就站在大门前。`peony-parts` 到这时自己收起来，不再占内存；别删，重造还要用。视频设置里把「渲染距离」调到 16：窗格、花叶多远看得见，都按它定，调小了远处的会早早不见。
+The garden is built in less than a minute, and you end up in front of the main gate. By then `peony-parts` has switched itself off and no longer takes up memory. Do not delete it; you need it to build again. In Video Settings, set Render Distance to 16. It decides how far away the small pieces can be seen; if you set it lower, the distant ones disappear early.
 
-光是逛，先输入 `/gamemode adventure`，免得手滑拆掉一格；想飞再换回 `/gamemode creative`。
+If you only want to look around, type `/gamemode adventure` first, so that you do not remove a block by accident. When you want to fly, switch back with `/gamemode creative`.
 
-想按戏里的次序走一遍，按 T 打开聊天栏，点 ［往下一處］，一处一处送过去。原文里有句子的，每处带上那一句；想自己走，底下那行写着下一处往哪边、几步。
+To go through the garden in the order of the play, press T to open chat and click ［往下一處］ ("next place"). It takes you from one place to the next. Where the play has a line about a place, you get that line too. If you would rather walk, the line at the bottom says which way the next place is and how many steps away.
 
-| 输入 | 做什么 |
+| Type this | What it does |
 |---|---|
-| `/trigger peony.go`<br>`/trigger peony.go set 2` | 往下一处；往回一处。和点聊天栏里的字一样 |
-| `/function peony:morning`<br>`/function peony:dusk`<br>`/function peony:rain` | 早晨、傍晚、下雨 |
-| `/function peony:sound_off`<br>`/function peony:sound_on` | 园里有风铃、钟、水声和鸟声，走近了才听得见；关掉，打开 |
-| `/trigger peony.fine set 2`<br>`/trigger peony.fine set 3`<br>`/trigger peony.fine set 1` | 画面不顺时用，只管自己看到的：窗格、花叶少放些；再少些；改回全放 |
+| `/trigger peony.go`<br>`/trigger peony.go set 2` | Next place; previous place. The same as clicking the text in chat |
+| `/function peony:morning`<br>`/function peony:dusk`<br>`/function peony:rain` | Morning; dusk; rain |
+| `/function peony:sound_off`<br>`/function peony:sound_on` | The garden has wind chimes, a bell, running water and birdsong, which you hear only when you come close. Turn them off; turn them on |
+| `/trigger peony.fine set 2`<br>`/trigger peony.fine set 3`<br>`/trigger peony.fine set 1` | For when the picture is not smooth. It changes only what you see yourself: fewer small pieces (［少放些］ in chat); fewer still (［再少些］); back to everything (［全放］) |
 
-造得细，就吃电脑。这是在一台没有风扇的 M3 MacBook Air 上量的帧数（画面 2560×1440，渲染距离 16，装了 Sodium）。园里六处取平均，括号里是最挤的一处：
+This much detail is hard on the computer. These are the frames per second measured on a fanless M3 MacBook Air (picture 2560×1440, render distance 16, with Sodium installed). Each number is the average of six spots in the garden, with the most crowded spot in parentheses:
 
-| | 不开光影 | 开光影（Complementary Reimagined） |
+| | Shaders off | Shaders on (Complementary Reimagined) |
 |---|---|---|
-| 全放 | 49（33） | 13（8） |
-| 少放些 | 77（38） | 19（14） |
-| 再少些 | 107（98） | 29（25） |
-| 细件一样不放 | 101（101） | 31（28） |
+| Everything | 59 (41) | 14 (10) |
+| Fewer | 84 (66) | 21 (15) |
+| Fewer still | 109 (106) | 24 (18) |
+| No small pieces at all | 103 (102) | 29 (23) |
 
-默认是全放：这园子先求像，再求快。机器热起来，还会再掉两三成。不顺，就照这个次序来：
+By default you see as much as the computer can keep up with. When you walk in, the most important pieces appear first and the rest fill in over about twenty seconds; if the game falls behind, it goes back to fewer by itself and tries again later. This garden aims first to look right, then to run fast. Once the computer heats up, the numbers drop by another 20 to 30 percent. If it does not run smoothly, try these in order:
 
-1. 先关光影，差得最多。
-2. 还不顺，输入 `/trigger peony.fine set 2`：眼前的一样不缺，远处的草花、栏杆上的雕花会少一些。`set 3` 连远处的屋脊、瓦片也会缺。
-3. 光影一定要开，就在光影设置的 Performance Settings 里把 Entity Shadows 关掉，能多一两帧，窗格、花叶从此没有影子。
+1. Turn off shaders first; that makes the biggest difference.
+2. If it is still not smooth, type `/trigger peony.fine set 2`. In the distance there are fewer flowers and less railing carving, and some roof ridges and tiles go missing. With `set 3`, only what is near you and the larger pieces are left.
+3. If you must have shaders, turn off Entity Shadows under Performance Settings in the shader settings. This gains a frame or two per second, and from then on the small pieces have no shadows.
 
-游戏用启动器默认的 2 GB 内存就够，加到 4 GB 不会更快。
+The launcher's default 2 GB of memory is enough for the game; raising it to 4 GB does not make it faster.
 
-## 建进服务器
+## Build it on a server
 
-已经有一台 1.21.4 服务器的，可以直接建进去。服务器要是原版的（Paper、Fabric 没有试过），世界是超平坦的，内存给到 2 GB（`java -Xmx2G …`）。命令要在服务器那台电脑上执行。
+If you already have a 1.21.4 server, you can build the garden straight into it. The server has to be vanilla (Paper and Fabric have not been tried), its world has to be superflat, and it needs 2 GB of memory (`java -Xmx2G …`). Run the commands on the computer that the server runs on.
 
-1. 用记事本打开服务器目录里的 `server.properties`，改好这四行，重启服务器：
+1. Open `server.properties` in the server folder with a text editor, change these four lines, and restart the server:
 
    ```properties
    enable-rcon=true
-   rcon.password=自己起一个，别和别处的一样
+   rcon.password=<make one up; do not reuse one from elsewhere>
    server-ip=127.0.0.1
    view-distance=16
    ```
 
-   `server-ip` 那一行是只许本机连进来。要让别人进来玩，就不写它；但 RCON 的端口（25575）不要在路由器上放出去，拿到密码的人能在服务器上做任何事。
-   `view-distance` 那一行是看得远：窗格、花叶多远看得见，都按渲染距离 16 定，服务器给得近了，远处的会早早不见。游戏里的渲染距离也调到 16。
+   The `server-ip` line lets only this computer connect. To let other people in to play, leave it out; but do not open the RCON port (25575) on your router, because anyone who gets the password can do anything on the server.
+   The `view-distance` line is for seeing far: how far away the small pieces can be seen is worked out for a render distance of 16, and if the server's is shorter, the distant ones disappear early. Set Render Distance to 16 in the game too.
 
-2. 服务器开着，执行（`~/minecraft-server` 换成你的服务器目录）：
+2. With the server running, run this (replace `~/minecraft-server` with your server folder):
 
    ```bash
    uv run rebuild.py build --server ~/minecraft-server
    ```
 
-3. 头一回装，水色草色要等服务器重启一次才变。在服务器的窗口里输入 `stop`，再开起来，几秒钟后自己就变了。
+3. The first time, the colors of the water and the grass do not change until the server has restarted once. Type `stop` in the server window and start the server again; a few seconds later they change by themselves.
 
-它先跑一遍全部检查，再看那块地，备份存档，造园，最后把存档读回来逐格对照。全程半小时上下，多半花在算窗格、花叶从哪里望得见；真正动那块地，只有十来秒。哪一步不对就停下，说明白缘故：
+The command first runs all the checks, then looks at the land, backs up the save, builds the garden, and finally reads the save back and compares it block by block. The whole run takes about half an hour, most of it spent working out where the small pieces can be seen from; the land itself is worked on for only ten seconds or so. If anything is wrong at any step, it stops and says why:
 
-- **那块地上有别的东西就不动手。** 园子要占 x −44 到 163、z −44 到 133，里头原有的都会清掉。有房子、有装着东西的箱子、有养着的牲口，它会一样一样列出来，然后停住。确定都不要了，加 `--force`。
-- **备份没做成就不动手。** 整个存档抄一份到仓库同级的 `<仓库名>-交付物/存档备份/`；想放别处，加 `--backup <目录>`。
-- **整个世界的规矩也会改：** 和平难度，时间停在早晨，不下雨，不刷怪，草木不长，出生点移到大门口。难度只管到服务器下回重启，要长久和平，在 `server.properties` 里写 `difficulty=peaceful`。不想改，加 `--keep-rules`；那样花木会疯长，夜里有怪。
-- **在园子外头的人不受打扰。** 正站在工地上的，会被请到大门口。
+- **If there is anything else on that land, it does nothing.** The garden takes up x −44 to 163 and z −44 to 133, and everything already in there is cleared away. If there are buildings, chests with things in them, or animals someone keeps, it lists them one by one and then stops. If you are sure you want none of it, add `--force`.
+- **If the backup cannot be made, it does nothing.** The whole save is copied to `<repository name>-backups/`, next to the repository folder. To put it somewhere else, add `--backup <folder>`.
+- **The rules of the whole world change too:** peaceful difficulty, time stopped in the morning, no rain, no mobs spawning, no plants growing, and the spawn point moved to the main gate. The difficulty lasts only until the next time the server restarts; to keep it peaceful for good, write `difficulty=peaceful` in `server.properties`. If you do not want these changes, add `--keep-rules`; then the plants grow wild and there are monsters at night.
+- **The world border serves as a clock.** While someone is in the garden, the border closes in by up to 100,000 blocks (it starts out about 60 million blocks wide). That is the only way the data pack can tell how much real time has passed, and so whether the game is keeping up. When everyone has left, the border goes back. If you have set a border of your own, it is left alone.
+- **People outside the garden are not disturbed.** Anyone standing on the building site is moved to the main gate.
 
-日志里要是出现 `A single server tick took 60.00 seconds`，是电脑忙不过来，服务器把自己停了。在 `server.properties` 里写 `max-tick-time=-1`，重启，再执行一次，它会从头造。
+If `A single server tick took 60.00 seconds` appears in the log, the computer could not keep up and the server stopped itself. Write `max-tick-time=-1` in `server.properties`, restart, and run the command again; it builds from the beginning.
 
-来的人多，每个人眼前的窗格、花叶会放得少些，免得服务器跟不上。六个人分头逛，它做一刻要三十八毫秒，不超过五十就不卡。
+If you play full screen on the same Mac that runs the server, macOS turns on Game Mode: the game gets the processor first and everything else is held back, the server included. The small pieces then appear late, and you may be pulled back while you move. Move the pointer to the top of the screen, click the game controller in the menu bar and turn Game Mode off, or play in a window.
 
-## 退回去
+When many people come, each of them sees fewer small pieces, so that the server can keep up. With six people walking around separately, the server needs about 45 milliseconds for one tick; as long as it is no more than 50, there is no lag.
 
-1. 在服务器的窗口里输入 `stop`，等它退出。
-2. 换回这台服务器最近的一份备份（造了一半的不算）：
+## Go back
+
+1. Type `stop` in the server window and wait for it to exit.
+2. Put back this server's most recent backup (backups of a half-built garden do not count):
 
    ```bash
    uv run rebuild.py restore --server ~/minecraft-server
    ```
 
-   造园时加过 `--backup <目录>` 的，这里也要加上同一句，不然找的是平常放备份的地方。
+   If you added `--backup <folder>` when you built the garden, add the same thing here; otherwise it looks in the usual place for backups.
 
-3. 把服务器再开起来。
+3. Start the server again.
 
-现在的存档不会删，改了名字留在旁边。手上的备份会一份份列出来：哪一天的，造园以前还是以后，是不是别的服务器的。要换回另外一份，加 `--from <备份的目录名>`；别的服务器的，也要这样点了名才换。
+The current save is not deleted; it is renamed and left alongside. The backups you have are listed one by one: which day each is from, whether it was made before or after the garden was built, and whether it belongs to another server. To put back a different one, add `--from <backup folder name>`. A backup from another server is also put back only if you name it this way.
 
-单人世界没有自动备份。要留一手，造园以前先在世界列表里选中它，点「编辑」，做一份备份。
+Singleplayer worlds have no automatic backup. To keep a way back, before you build, select the world in the world list, click **Edit**, and make a backup.
 
-## 改它
+## Change it
 
 ```bash
-uv run rebuild.py check                                  # 建一遍，跑全部检查，五分钟上下
-uv run rebuild.py render mu_dan --only mu_dan,shao_yao   # 只建两处，出图，一两分钟一轮
-uv run rebuild.py map                                    # 重画园图
+uv run rebuild.py check                                  # build it once and run all the checks, about five minutes
+uv run rebuild.py render mu_dan --only mu_dan,shao_yao   # build only two places and draw them, a minute or two per round
+uv run rebuild.py map                                    # redraw the garden map
 uv run pytest
 ```
 
-改哪里：
+Where to change what:
 
-| 想改 | 看 |
+| To change | See |
 |---|---|
-| 山、水、墙、路、谁在哪里 | [config/site_plan.py](config/site_plan.py) |
-| 某一处的房子和陈设 | [sites/](sites/)，一处一个文件 |
-| 屋顶、柱枋、栏杆、湖石、花木的做法 | [kit/](kit/)，全园共用 |
-| 地形、驳岸、廊桥路、公共花木 | [landscape/](landscape/) |
-| 原文里的关系、走不走得通、站不站得住 | [checks/](checks/) |
-| 数据包、进服务器、声音 | [core/](core/) |
-| 导览站在哪里、朝哪里看 | 各处文件里的 `STOP` 那一行，从那一处的中心量起 |
-| 出图 | [render/](render/)，按方块和原版材质做光线追踪 |
+| Hills, water, walls, paths, and what stands where | [config/site_plan.py](config/site_plan.py) |
+| The buildings and furnishings of one place | [sites/](sites/), one file for each place |
+| How roofs, columns and beams, railings, Taihu rocks, flowers and trees are made | [kit/](kit/), shared by the whole garden |
+| Terrain, banks, covered walkways, bridges and paths, and the plants that do not belong to one place | [landscape/](landscape/) |
+| The relations given in the play, whether you can walk through, whether everything is properly supported | [checks/](checks/) |
+| The data pack, getting it into a server, sounds | [core/](core/) |
+| Where the tour stands and which way it looks | The `STOP` line in the file of each place, measured from the center of that place |
+| Drawing pictures | [render/](render/), ray tracing with the blocks and the vanilla textures |
 
-怎么拼起来的、有哪些坑，见 [工程架构](docs/工程架构.md)；屋面、墙、石、水的做法和尺寸，见 [营造法则](docs/营造法则.md)；各处的坐标，见 [总平面](docs/总平面.md)。
+For how it is put together and what the pitfalls are, see [Architecture](docs/architecture.md). For how roofs, walls, rocks and water are made, and their sizes, see [Building rules](docs/building-rules.md). For the coordinates of each place, see the [Site plan](docs/site-plan.md). These documents are written in Chinese.
 
-## 来历
+## Background
 
-中国古典戏曲课程作业。第一版作于 2026 年 4 月，十九栋房子，过程记在 [建造日志](docs/建造日志.md)；旧的设计稿和代码收在 [docs/旧稿](docs/旧稿/)。现在这一版重读全剧，重画平面，重做构件，逐处重建。
+This is coursework for a class on classical Chinese drama. The first version was made in April 2026 and had 19 buildings; how it was built is recorded in the [Build log](docs/build-log.md). The old design drafts and code are kept in [docs/archive](docs/archive/). For the present version, the whole play was read again, the plan was redrawn, the building parts were remade, and the garden was rebuilt place by place.
 
-## 许可
+## License
 
-代码用 [MIT](LICENSE)。《牡丹亭》原文属公有领域。Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.
+The code is under the [MIT](LICENSE) license. The original text of *The Peony Pavilion* is in the public domain. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.

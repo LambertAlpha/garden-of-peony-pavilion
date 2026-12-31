@@ -459,14 +459,14 @@ def test_restore_swaps_the_newest_backup_in(tmp_path, capsys):
     save, shelf = off(tmp_path / "s"), tmp_path / "备份"
     for d, done in (("20260101-000000", None), ("20260301-000000", 1), ("20260315-000000", 0)):
         shutil.copytree(dated(save, int(d[4:8]), **({} if done is None else {"done": bool(done)})), shelf / f"world-{d}")
-    (shelf / "world-20260401-000000.没抄完").mkdir()                                 # 半份的不算
+    (shelf / "world-20260401-000000.partial").mkdir()                                 # 半份的不算
     (shelf / "别的世界-20260501-000000").mkdir()
     dated(save, 9)
     assert server.restore(tmp_path / "s", shelf) == 0 and day(save.dir) == 301
     out, who = capsys.readouterr().out, "不知道是哪台服务器的"
     assert listed(out) == {"world-20260101-000000": ["造园以前的样子", who], "→ world-20260301-000000": ["造好的园子", who], "world-20260315-000000": ["造了一半的园子", who]}
     assert "没有记下是哪台服务器的" in out
-    old, = (p for p in (tmp_path / "s").iterdir() if "换下来的" in p.name)
+    old, = (p for p in (tmp_path / "s").iterdir() if "replaced" in p.name)
     assert day(old) == 9 and day(shelf / "world-20260301-000000") == 301                                                       # 现在的留着，备份也还在
     for pick in ("20260101-000000", "20260315-000000"):                              # 指明了哪一份，就是哪一份
         assert server.restore(tmp_path / "s", shelf, f"world-{pick}") == 0 and day(save.dir) == int(pick[4:8])
@@ -549,13 +549,13 @@ def test_a_backup_that_cannot_be_read_is_passed_over(tmp_path, capsys, broken):
     assert listed(capsys.readouterr().out)["world-20260201-000000"] == ["读不出"]
 
 
-@pytest.mark.parametrize("pick, says", [("world-正在恢复", "上回恢复到一半留下的"), ("world-正在恢复/里头", "上回恢复到一半留下的"), ("world-正在恢复.没抄完", "没有抄完"),
+@pytest.mark.parametrize("pick, says", [("world-restoring", "上回恢复到一半留下的"), ("world-restoring/里头", "上回恢复到一半留下的"), ("world-restoring.partial", "没有抄完"),
                                         ("world", "就是现在的存档"), ("近路", "就是现在的存档")])
 def test_restore_never_eats_what_it_is_asked_to_bring_back(tmp_path, pick, says):
     """--from 指的是恢复时要先清掉的那一份，或者就是现在的存档：停下来说明白，一个文件也不动"""
     home = tmp_path / "s"
     save = off(home)
-    for name in ("world-正在恢复", "world-正在恢复/里头", "world-正在恢复.没抄完"):
+    for name in ("world-restoring", "world-restoring/里头", "world-restoring.partial"):
         shutil.copytree(save.dir, home / name)
     if pick == "近路":
         link(home / "近路", save.dir)
@@ -575,17 +575,17 @@ def test_restore_works_when_the_save_is_gone(tmp_path, how):
     if how == "只剩空壳":
         (save.dir / "level.dat").unlink()
         old = files(save.dir)
-    elif how == "换到一半断电":                                                      # 旧的已经改名挪开，新的还叫「正在恢复」，没有抄全
-        save.dir.rename(home / "world-换下来的-20260102-000000")
-        old = files(home / "world-换下来的-20260102-000000")
-        (home / "world-正在恢复" / "region").mkdir(parents=True)
+    elif how == "换到一半断电":                                                      # 旧的已经改名挪开，新的还叫 restoring，没有抄全
+        save.dir.rename(home / "world-replaced-20260102-000000")
+        old = files(home / "world-replaced-20260102-000000")
+        (home / "world-restoring" / "region").mkdir(parents=True)
     else:
         shutil.rmtree(save.dir)
         if how == "软链接断了":
             link(save.dir, tmp_path / "拔掉的盘" / "world")
     assert server.restore(home, tmp_path / "备份") == 0 and files(save.dir) == files(good)
     aside = [p for p in home.iterdir() if p.name.startswith("world-")]
-    assert [files(p) for p in aside if p.exists()] == ([old] if old else []) and not (home / "world-正在恢复").exists()
+    assert [files(p) for p in aside if p.exists()] == ([old] if old else []) and not (home / "world-restoring").exists()
 
 
 class Dark(BaseException):
@@ -625,7 +625,7 @@ def test_a_power_cut_at_any_step_loses_nothing(tmp_path, monkeypatch):
                 break                                                                # 一步也没断着：每一步都试过了
         assert files(shelf, "") == good and old in [files(p, "") for p in home.iterdir() if p.is_dir()], last
         assert server.restore(home, shelf) == 0 and day(save.dir) == 101 and files(shelf, "") == good, last
-        assert old in [files(p, "") for p in home.iterdir() if "换下来的" in p.name] and not list(home.glob("*正在恢复*")), last
+        assert old in [files(p, "") for p in home.iterdir() if "replaced" in p.name] and not list(home.glob("*restoring*")), last
     assert last >= 7 and day(save.dir) == 101                                         # 清两回、开目录、抄、改名三回
 
 

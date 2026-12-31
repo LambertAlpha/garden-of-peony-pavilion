@@ -62,7 +62,7 @@ def test_every_relation_that_is_written_is_asked():
     text = Path(must.__file__).read_text(encoding="utf-8")
     written = re.findall(r'@rule\("([^"]+)"\)', text) + [must.Y[k].name + "临水" for k in re.findall(r'^facing\("(\w+)"', text, re.M)]
     assert sorted(written) == sorted(must.RULES)
-    table = (ROOT / "docs/原文考证.md").read_text(encoding="utf-8").split("## 必须成立的关系")[1].split("\n## ")[0]
+    table = (ROOT / "docs/textual-research.md").read_text(encoding="utf-8").split("## 必须成立的关系")[1].split("\n## ")[0]
     rows = re.findall(r"^\| ([^ |]+) \|", table, re.M)[1:]                                    # 头一行是表头
     assert len(rows) >= 16 and set(rows) <= set(must.RULES)
 
